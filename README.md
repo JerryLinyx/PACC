@@ -47,16 +47,16 @@ We simulate communication and power behavior with:
 
 
 ## 📊  Benchmark Reference — MLPerf Power
-To guide evaluation, we align with the [**MLPerf Power**](https://ieeexplore.ieee.org/abstract/document/10946778) methodology:
+To guide evaluation, we align with the [**MLPerf Power**](https://ieeexplore.ieee.org/abstract/document/10946778) methodology.
 
 <!-- \[
 \text{Samples/Joule} =
 \frac{\text{Throughput (Samples/s)}}{\text{Average Power (W)}}
 = \frac{N}{t \times P_{\text{avg}}}
 \] -->
-<p align="center">
+<!-- <p align="center">
   <img src="https://latex.codecogs.com/svg.image?\Large \dpi{120} \text{Samples/Joule}=\frac{\text{Throughput (Samples/s)}}{\text{Average Power (W)}}=\frac{N}{t \times P_{\text{avg}}}" />
-</p>
+</p> -->
 
 
 ## 🛣️ Roadmap
