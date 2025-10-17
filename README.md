@@ -82,6 +82,7 @@ python3 main.py \
   --seq 2048 --batch 4 --num_stacks 32 \
   --mixed_precision True \
   --chakra_schema_version v0.0.4
+```bash
 
 ### ASTRA-Sim Analytical Simulation and Integration
 
@@ -100,7 +101,7 @@ We run **ASTRA-Sim** with STG-generated traces to evaluate distributed training 
 - Communicator: `symbolic_tensor_graph/generated/llama3_7b_dp2/comm_group.json`
 
 **Run**
-```bash
+
 build/astra_analytical/build/bin/AstraSim_Analytical_Congestion_Aware \
   --workload-configuration=/app/tools/symbolic_tensor_graph/generated/llama3_7b_dp2/workload \
   --comm-group-configuration=/app/tools/symbolic_tensor_graph/generated/llama3_7b_dp2/comm_group.json \
