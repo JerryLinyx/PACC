@@ -56,6 +56,59 @@ We simulate communication and power behavior with:
     - Trace-driven energy/performance estimation
 
 [ASTRA-Sim Docs](https://astra-sim.github.io/)
+### Chakra ET Generation and ASTRA-Sim Integration (Shufeng Chen)
+
+This component focuses on integrating **Symbolic Tensor Graph (STG)** with **ASTRA-Sim** to generate workload traces for simulation.
+
+#### Goals
+- Generate **Chakra Execution Trace (ET)** and **communicator** files for LLM workloads (e.g., LLaMA3, BERT).
+- Run ASTRA-Sim analytical simulations using the generated traces.
+- Establish a reproducible workflow for trace-driven performance and energy analysis.
+
+#### Environment Setup
+- **Host:** Windows 11  
+- **Environment:** Ubuntu (via Docker)  
+- **Tools:** [ASTRA-Sim](https://github.com/astra-sim/astra-sim) · [Symbolic Tensor Graph](https://github.com/astra-sim/symbolic_tensor_graph)  
+- **Installation:** Follow both tools’ official setup guides (no Conda required).
+
+#### Generating ET Files
+```bash
+python3 main.py \
+  --output_dir generated/llama3_7b_simple \
+  --output_name workload.%d.et \
+  --dp 1 --tp 1 --pp 1 --sp 1 \
+  --model_type llama \
+  --dmodel 4096 --head 32 --kvhead 8 --dff 11008 \
+  --seq 2048 --batch 4 --num_stacks 32 \
+  --mixed_precision True \
+  --chakra_schema_version v0.0.4
+
+### ASTRA-Sim Analytical Simulation and Integration
+
+We run **ASTRA-Sim** with STG-generated traces to evaluate distributed training behavior.
+
+- **Simulator:** [ASTRA-Sim](https://github.com/astra-sim/astra-sim)
+- **Backend:** Analytical (congestion-aware)
+- **Cluster preset:** `hgx_h100_2gpu`
+- **Input:** STG-generated **Chakra ET** + **communicator**
+
+**Configs**
+- System: `inputs/system/analytical/hgx_h100_2gpu.json`
+- Network: `inputs/network/hgx_h100_2gpu.yml`
+- Remote Memory: `examples/remote_memory/analytical/no_memory_expansion.json`
+- Workload: `symbolic_tensor_graph/generated/llama3_7b_dp2/workload`
+- Communicator: `symbolic_tensor_graph/generated/llama3_7b_dp2/comm_group.json`
+
+**Run**
+```bash
+build/astra_analytical/build/bin/AstraSim_Analytical_Congestion_Aware \
+  --workload-configuration=/app/tools/symbolic_tensor_graph/generated/llama3_7b_dp2/workload \
+  --comm-group-configuration=/app/tools/symbolic_tensor_graph/generated/llama3_7b_dp2/comm_group.json \
+  --system-configuration=inputs/system/analytical/hgx_h100_2gpu.json \
+  --network-configuration=inputs/network/hgx_h100_2gpu.yml \
+  --remote-memory-configuration=examples/remote_memory/analytical/no_memory_expansion.json
+
+
 
 
 ## Benchmark Reference — MLPerf Power
@@ -79,3 +132,4 @@ To guide evaluation, we align with the [**MLPerf Power**](https://ieeexplore.iee
 - [Unsloth](https://github.com/unslothai/unsloth)  
 - [ASTRA-Sim](https://github.com/astra-sim)  
 - [Symbolic Tensor Graph](https://github.com/astra-sim/symbolic_tensor_graph)
+- [MLPerf](https://ieeexplore.ieee.org/abstract/document/10946778)
