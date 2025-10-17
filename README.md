@@ -1,19 +1,47 @@
 # ⚡ Power-Aware Collective Communication
-
 ## Contributors
 - **Yuxuan Lin** · yl6061@columbia.edu  
 - **Jiayu Zhou** · jz4019@columbia.edu  
 - **Shufeng Chen** · sc5739@columbia.edu  
 - **Boxiong Li** · bl3155@columbia.edu  
 
+## Abstract
+This artifact supports our work on improving the energy efficiency of distributed LLM training through power-aware communication. It consists of two primary components:
+- A Real-World Trace Collection Framework: A Google Colab notebook that uses Unsloth and the PyTorch Profiler to generate detailed execution and power traces from fine-tuning a Llama 3 model on a single GPU.
+- A Simulation Framework: A set of scripts and configurations for using Symbolic Tensor Graph (STG) to generate synthetic yet realistic MLPerf-like workload traces and running them with the ASTRA-Sim 2.0 analytical backend to simulate distributed training.
 
-## Project Goal
+The artifacts allow for the reproduction of our foundational workflows: (1) capturing operator-level traces from real hardware and (2) simulating a distributed setup using generated traces. Minimal requirements include a Google account for the Colab portion and Docker for the simulation part.
+
+## Introduction
+### Project Goal
 Large Language Model (LLM) training at scale requires hundreds to thousands of GPUs.  
 **Collective communication** (e.g., AllReduce) dominates both training **performance** and **energy cost**.  
 
 Our project aims to **reduce communication energy overhead** through **power-aware communication**, focusing on **DVFS (Dynamic Voltage and Frequency Scaling)** during the communication phase — without sacrificing performance.
 
-## Roadmap
+### Description
+#### How to access
+The artifact is hosted in a GitHub repository. You will need to clone the repository to access the scripts and documentation.
+```bash
+git clone https://github.com/EECS6894/power-aware-communication.git
+cd power-aware-communication
+```
+#### Hardware dependencies
+
+Real-World Trace Collection Framework: Requires access to an NVIDIA Tesla T4 GPU (15 GB), available via the Google Colab free tier. It should also work on other GPUs with similar or greater memory capacity.
+
+
+Simulation Framework: Requires no specialized hardware. It will run on Docker. The ASTRA-Sim analytical backend does not rely on GPUs.
+
+#### Software dependencies
+Real-World Trace Collection Framework: All dependencies (PyTorch, Unsloth, etc.) are installed automatically within the Google Colab notebook. No local setup is needed.
+
+Simulation Framework: Requires a working Docker installation. All other dependencies (C++ compiler, Python, ASTRA-Sim, STG) are containerized in the provided Dockerfile and will be built into the image.
+
+#### Datasets and Models
+Both the dataset used for fine-tuning and the Llama 3.2 3B base model are downloaded automatically from the HuggingFace Hub when the Colab notebook is executed. No manual downloads are required. No external datasets or models are needed for the simulation workflow.
+
+### Roadmap
 
 | Stage | Task | Contribution|Status |
 |-------|------|--------| -------|
@@ -24,8 +52,7 @@ Our project aims to **reduce communication energy overhead** through **power-awa
 | ASTRA-Sim Integration | Power-aware backend |All| 🟡 In progress  |
 | Evaluation | EDP + Samples/J | TBD|🔜 Planned |
 
-
-## Real Training Framework
+## 1. Real Training Framework
 
 We use [**Unsloth**](https://github.com/unslothai/unsloth) as the real training backend for efficient LLM profiling and trace collection.
 
@@ -68,7 +95,7 @@ Please open and run our [Colab Notebook](realTraceGenerator/colab/RealTraceGener
   <a href="https://docs.unsloth.ai/"><img src="https://github.com/unslothai/unsloth/blob/main/images/documentation%20green%20button.png?raw=true" width="125"></a>
 </div>
 
-## Simulation Framework
+## 2. Simulation Framework
 We simulate communication and power behavior with:
 - [**ASTRA-Sim**](https://github.com/astra-sim): communication and system-level simulator  
 - [**Symbolic Tensor Graph**](https://github.com/astra-sim/symbolic_tensor_graph): lightweight ET trace format for scalable simulations
@@ -175,6 +202,8 @@ To guide evaluation, we align with the [**MLPerf Power**](https://ieeexplore.iee
 <!-- <p align="center">
   <img src="https://latex.codecogs.com/svg.image?\Large \dpi{120} \text{Samples/Joule}=\frac{\text{Throughput (Samples/s)}}{\text{Average Power (W)}}=\frac{N}{t \times P_{\text{avg}}}" />
 </p> -->
+
+
 
 ### Licenses
 
