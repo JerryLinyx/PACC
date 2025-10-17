@@ -70,6 +70,11 @@ This component focuses on integrating **Symbolic Tensor Graph (STG)** with **AST
 - **Environment:** Ubuntu (via Docker)  
 - **Tools:** [ASTRA-Sim](https://github.com/astra-sim/astra-sim) · [Symbolic Tensor Graph](https://github.com/astra-sim/symbolic_tensor_graph)  
 - **Installation:** Follow both tools’ official setup guides (no Conda required).
+- **Setup time:** ≤ 30 minutes (from environment setup to first successful run)  
+- **Run time per simulation:** ~2–3 minutes  
+- **Resource usage:** RAM ≈ 0.97 GB, Disk ≈ 5.3 GB used in author's run (within Docker container; ensure ≥ 6 GB free space)
+
+
 
 #### Generating ET Files
 ```bash
@@ -83,6 +88,25 @@ python3 main.py \
   --mixed_precision True \
   --chakra_schema_version v0.0.4
 ```
+**Parameters Used**
+
+| Parameter | Value | Description |
+|------------|-------|-------------|
+| `--output_dir` | `generated/llama3_7b_simple` | Directory to store output traces. |
+| `--output_name` | `workload.%d.et` | Output filename pattern (`%d` = shard index). |
+| `--dp` / `--tp` / `--pp` / `--sp` | `1` | Data, tensor, pipeline, and sequence parallel degrees (all set to 1 for baseline). |
+| `--model_type` | `llama` | Model family for graph generation. |
+| `--dmodel` | `4096` | Hidden size per transformer layer. |
+| `--head` | `32` | Number of attention heads. |
+| `--kvhead` | `8` | Number of key-value heads (for GQA structure). |
+| `--dff` | `11008` | Feed-forward hidden dimension. |
+| `--seq` | `2048` | Sequence length. |
+| `--batch` | `4` | Global batch size. |
+| `--num_stacks` | `32` | Transformer depth (number of layers). |
+| `--mixed_precision` | `True` | Enables FP16 precision for faster generation and lower memory. |
+| `--chakra_schema_version` | `v0.0.4` | Schema version for Astra-Sim compatibility. |
+
+> Note: `--micro_batch` is not set (defaults to `--batch`). MoE parameters are not used in this configuration.
 
 ### ASTRA-Sim Analytical Simulation and Integration
 
@@ -124,8 +148,13 @@ To guide evaluation, we align with the [**MLPerf Power**](https://ieeexplore.iee
   <img src="https://latex.codecogs.com/svg.image?\Large \dpi{120} \text{Samples/Joule}=\frac{\text{Throughput (Samples/s)}}{\text{Average Power (W)}}=\frac{N}{t \times P_{\text{avg}}}" />
 </p> -->
 
+### Licenses
 
+- **ASTRA-Sim:** BSD 3-Clause License  
+- **Symbolic Tensor Graph (STG):** MIT License  
 
+Both projects are open-source and publicly available on GitHub.  
+This artifact builds upon their official repositories without modification to core functionality.
 
 
 ## References
