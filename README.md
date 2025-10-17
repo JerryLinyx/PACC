@@ -101,14 +101,14 @@ We run **ASTRA-Sim** with STG-generated traces to evaluate distributed training 
 - Communicator: `symbolic_tensor_graph/generated/llama3_7b_dp2/comm_group.json`
 
 **Run**
-
+```bash
 build/astra_analytical/build/bin/AstraSim_Analytical_Congestion_Aware \
   --workload-configuration=/app/tools/symbolic_tensor_graph/generated/llama3_7b_dp2/workload \
   --comm-group-configuration=/app/tools/symbolic_tensor_graph/generated/llama3_7b_dp2/comm_group.json \
   --system-configuration=inputs/system/analytical/hgx_h100_2gpu.json \
   --network-configuration=inputs/network/hgx_h100_2gpu.yml \
   --remote-memory-configuration=examples/remote_memory/analytical/no_memory_expansion.json
-
+```
 
 
 
