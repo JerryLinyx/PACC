@@ -82,7 +82,7 @@ python3 main.py \
   --seq 2048 --batch 4 --num_stacks 32 \
   --mixed_precision True \
   --chakra_schema_version v0.0.4
-```bash
+```
 
 ### ASTRA-Sim Analytical Simulation and Integration
 
