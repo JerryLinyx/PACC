@@ -40,7 +40,7 @@ Both the dataset used for fine-tuning and the Llama 3.2 3B base model are downlo
 
 | Stage | Task | Contribution|Status |
 |-------|------|--------| -------|
-| ASTRA-Sim setup | Analytical backend |All| ✅ Done  |
+| [ASTRA-Sim setup](#ASTRA-Sim-Analytical-Simulation-and-Integration) | Analytical backend |All| ✅ Done  |
 | [Real trace collection](#real-training-framework) | PyTorch Profiler + Unsloth |Yuxuan Lin, Jiayu Zhou | ✅ Done |
 | [Chakra ET generation](#simulation-framework)| For ASTRA-Sim input | Shufeng Chen, Boxiong Li | ✅ Done |
 | Power modeling | DVFS-aware communication |All| 🟡 In progress  |
@@ -106,7 +106,7 @@ We simulate communication and power behavior with:
     - Trace-driven energy/performance estimation
 
 [ASTRA-Sim Docs](https://astra-sim.github.io/)
-### Chakra ET Generation and ASTRA-Sim Integration (Shufeng Chen)
+### 2.1 Chakra ET Generation and ASTRA-Sim Integration (Shufeng Chen)
 
 This component focuses on integrating **Symbolic Tensor Graph (STG)** with **ASTRA-Sim** to generate workload traces for simulation.
 
@@ -124,7 +124,20 @@ This component focuses on integrating **Symbolic Tensor Graph (STG)** with **AST
 - **Run time per simulation:** ~2–3 minutes  
 - **Resource usage:** RAM ≈ 0.97 GB, Disk ≈ 5.3 GB used in author's run (within Docker container; ensure ≥ 6 GB free space)
 
+#### Installation
+To set up the environment and install the required dependencies, follow these steps:
+```bash
+# Clone the repository from symbolic_tensor_graph
+git clone git@github.com:astra-sim/symbolic_tensor_graph.git
 
+# Navigate to the project directory
+cd symbolic_tensor_graph
+
+# Install dependencies via conda
+conda create -n <env_name>
+conda activate <env_name>
+conda install numpy sympy python-graphviz protobuf pandas -c conda-forge
+```
 
 #### Generating ET Files
 ```bash
@@ -158,7 +171,7 @@ python3 main.py \
 
 > Note: `--micro_batch` is not set (defaults to `--batch`). MoE parameters are not used in this configuration.
 
-### ASTRA-Sim Analytical Simulation and Integration
+### 2.2 ASTRA-Sim Analytical Simulation and Integration
 
 We run **ASTRA-Sim** with STG-generated traces to evaluate distributed training behavior.
 
@@ -167,14 +180,56 @@ We run **ASTRA-Sim** with STG-generated traces to evaluate distributed training 
 - **Cluster preset:** `hgx_h100_2gpu`
 - **Input:** STG-generated **Chakra ET** + **communicator**
 
+
+#### Setup ASTRA-Sim — Installation
+
+##### Clone Repository from Astra-sim
+```bash
+git clone git@github.com:astra-sim/astra-sim.git  
+ASTRA_SIM=$(realpath ./astra-sim)  
+cd ${ASTRA_SIM}  
+git submodule update --init --recursive  
+```
+##### Docker Setup
+Build Docker Image
+```bash
+docker build -t astra-sim:latest -f Dockerfile .
+```
+Run Docker Container
+```bash
+docker run -it --name astra-sim-latest  --shm-size=8g astra-sim:latest bash
+```
+#### Build ASTRA-sim
+##### Compile Program
+Analytical Network Backend
+```bash
+./build/astra_analytical/build.sh
+```
+Once built, the executable ${ASTRA_SIM_BIN} is located at:
+```bash
+ASTRA_SIM_BIN=${ASTRA_SIM}/build/astra_analytical/build/bin/AstraSim_Analytical_Congestion_Aware
+```
+
+#### Run ASTRA-sim
+Run simulations by passing the required aruguments:
+
+```bash
+${ASTRA_SIM_BIN} \
+  --workload-configuration=${WORKLOAD_CONFIG} \
+  --system-configuration=${SYSTEM_CONFIG} \
+  --network-configuration=${NETWORK_CONFIG} \
+  --remote-memory-configuration=${REMOTE_MEMORY_CONFIG} \
+  --comm-group-configuration=${COMM_GROUP_CONFIG}
+```
+
 **Configs**
+- Workload: `symbolic_tensor_graph/generated/llama3_7b_dp2/workload`
 - System: `inputs/system/analytical/hgx_h100_2gpu.json`
 - Network: `inputs/network/hgx_h100_2gpu.yml`
 - Remote Memory: `examples/remote_memory/analytical/no_memory_expansion.json`
-- Workload: `symbolic_tensor_graph/generated/llama3_7b_dp2/workload`
 - Communicator: `symbolic_tensor_graph/generated/llama3_7b_dp2/comm_group.json`
 
-**Run**
+**Run Command Example**
 ```bash
 build/astra_analytical/build/bin/AstraSim_Analytical_Congestion_Aware \
   --workload-configuration=/app/tools/symbolic_tensor_graph/generated/llama3_7b_dp2/workload \
@@ -200,14 +255,13 @@ To guide evaluation, we align with the [**MLPerf Power**](https://ieeexplore.iee
 
 
 
-### Licenses
+## Licenses
 
-- **ASTRA-Sim:** BSD 3-Clause License  
-- **Symbolic Tensor Graph (STG):** MIT License  
+- **ASTRA-Sim** — Released under the **BSD 3-Clause License**.  
+- **Symbolic Tensor Graph (STG)** — Released under the **MIT License**.
 
-Both projects are open-source and publicly available on GitHub.  
-This artifact builds upon their official repositories without modification to core functionality.
-
+Both projects are fully open-source and publicly available on GitHub.  
+This artifact leverages their official repositories without modifying any core functionality, ensuring reproducibility and alignment with upstream implementations.
 
 ## References
 - [PCCL: Power-Aware Collective Communication](https://ieeexplore.ieee.org/document/10818209)  
