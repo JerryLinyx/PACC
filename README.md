@@ -183,30 +183,28 @@ We run **ASTRA-Sim** with STG-generated traces to evaluate distributed training 
 
 #### Setup ASTRA-Sim — Installation
 
-##### Clone Repository from Astra-sim
 ```bash
+# Clone Repository from Astra-sim
 git clone git@github.com:astra-sim/astra-sim.git  
 ASTRA_SIM=$(realpath ./astra-sim)  
 cd ${ASTRA_SIM}  
 git submodule update --init --recursive  
 ```
-##### Docker Setup
-Build Docker Image
+Use Docker
 ```bash
+# Build Docker Image
 docker build -t astra-sim:latest -f Dockerfile .
-```
-Run Docker Container
-```bash
+# Run Docker Container
 docker run -it --name astra-sim-latest  --shm-size=8g astra-sim:latest bash
 ```
 #### Build ASTRA-sim
-##### Compile Program
-Analytical Network Backend
 ```bash
+# Compile Program
+
+# Analytical Network Backend
 ./build/astra_analytical/build.sh
-```
-Once built, the executable ${ASTRA_SIM_BIN} is located at:
-```bash
+
+# Once built, the executable ${ASTRA_SIM_BIN} is located at:
 ASTRA_SIM_BIN=${ASTRA_SIM}/build/astra_analytical/build/bin/AstraSim_Analytical_Congestion_Aware
 ```
 
