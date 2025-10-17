@@ -17,28 +17,56 @@ Our project aims to **reduce communication energy overhead** through **power-awa
 
 | Stage | Task | Contribution|Status |
 |-------|------|--------| -------|
+| ASTRA-Sim setup | Analytical backend |All| ✅ Done  |
 | [Real trace collection](#real-training-framework) | PyTorch Profiler + Unsloth |Yuxuan Lin, Jiayu Zhou | ✅ Done |
 | [Chakra ET generation](#simulation-framework)| For ASTRA-Sim input | Shufeng Chen, Boxiong Li | ✅ Done |
-| ASTRA-Sim integration | Analytical backend |TBD| 🟡 In progress |
-| Power modeling | DVFS-aware communication |TBD| 🔜 Planned |
+| Power modeling | DVFS-aware communication |All| 🟡 In progress  |
+| ASTRA-Sim Integration | Power-aware backend |All| 🟡 In progress  |
 | Evaluation | EDP + Samples/J | TBD|🔜 Planned |
 
 
-
-
 ## Real Training Framework
-We use [**Unsloth**](https://github.com/unslothai/unsloth) for efficient LLM training and trace collection.
 
-- **What we collect**
-  - Compute events (e.g., `aten::matmul`)
-  - Memory usage, shapes, and execution timeline
+We use [**Unsloth**](https://github.com/unslothai/unsloth) as the real training backend for efficient LLM profiling and trace collection.
 
-- **Why Unsloth**
-  - Memory-efficient fine-tuning  
-  - Easy profiling with PyTorch Profiler  
-  - Works well on limited GPU resources (e.g., Colab T4)
+#### Goals
+- Collect **PyTorch Profiler Execution Traces** during actual fine-tuning runs.  
+- Record **compute events**, memory usage, shapes, and execution timelines.  
+- Generate high-resolution traces to support energy/performance co-analysis.  
+- Provide a reproducible **trace-driven workflow** for downstream simulation and optimization.
 
+#### Environment Setup
+- **Host:** [Google Colab](https://colab.research.google.com/) (Free tier)  
+- **GPU:** Tesla T4 (15 GB)  
+- **Framework:** [PyTorch](https://pytorch.org/) + [Unsloth](https://github.com/unslothai/unsloth)  
+- **Installation:** No Conda required; all dependencies installed via notebook.  
+- **Setup time:** ≤ 7 minutes (from notebook open to first run)  
+- **Profiling duration:** ≤ 3 minutes per run  
+- **Resource usage:** See the table below (measured on Colab T4)
 
+| Resource    | Used         | Total        |
+|-------------|-------------:|-------------:|
+| System RAM  |  8.3 GB      | 12.7 GB      |
+| GPU RAM     | 10.8 GB      | 15.0 GB      |
+| Disk        | 46.1 GB      | 235.7 GB     |
+
+#### Why Unsloth
+- Memory-efficient fine-tuning, enabling profiling on limited GPU resources.  
+- Native support for PyTorch Profiler integration.  
+- Compatible with multiple LLM architectures (e.g., LLaMA, Mistral, Gemma).  
+- Easy to reproduce in Colab environments.
+
+#### Run Instruction
+Please open and run our [Colab Notebook](realTraceGenerator/colab/RealTraceGenerator%20of%20Llama3.2_3B-Conversational.ipynb) on a **free Tesla T4 Colab instance**:
+
+1. Navigate to **Runtime → Run all**.  
+2. All dependencies will be installed automatically.  
+3. Generated traces will include both **PyTorch profiler** and **NVML power** logs.
+
+<div class="align-center">
+  <a href="https://unsloth.ai/"><img src="https://github.com/unslothai/unsloth/raw/main/images/unsloth%20new%20logo.png" width="115"></a>
+  <a href="https://docs.unsloth.ai/"><img src="https://github.com/unslothai/unsloth/blob/main/images/documentation%20green%20button.png?raw=true" width="125"></a>
+</div>
 
 ## Simulation Framework
 We simulate communication and power behavior with:
