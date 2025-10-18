@@ -62,8 +62,8 @@ We use [**Unsloth**](https://github.com/unslothai/unsloth) as the real training 
 - **GPU:** Tesla T4 (15 GB)  
 - **Framework:** [PyTorch](https://pytorch.org/) + [Unsloth](https://github.com/unslothai/unsloth)  
 - **Installation:** No Conda required; all dependencies installed via notebook.  
-- **Setup time:** ≤ 7 minutes (from notebook open to first run)  
-- **Profiling duration:** ≤ 3 minutes per run  
+- **Setup time:** ≤ 5 minutes (from notebook open to first run)  
+- **Profiling duration:** ≤ 1 minute per run  
 - **Resource usage:** See the table below (measured on Colab T4)
 
 | Resource    | Used         | Total        |
@@ -89,6 +89,23 @@ Please open and run our [Colab Notebook](realTraceGenerator/colab/RealTraceGener
   <a href="https://unsloth.ai/"><img src="https://github.com/unslothai/unsloth/raw/main/images/unsloth%20new%20logo.png" width="115"></a>
   <a href="https://docs.unsloth.ai/"><img src="https://github.com/unslothai/unsloth/blob/main/images/documentation%20green%20button.png?raw=true" width="125"></a>
 </div>
+
+#### Results Sample
+On Colab, you can check available trace by:
+```bash
+%ls /content/gdrive/MyDrive/llama32_profile/trace
+
+<some-random-number>.pt.trace.json
+power_log.csv
+```
+**Example outputs**:
+- [some-random-number.pt.trace.json](https://drive.google.com/file/d/13LliOcmkRFrh-EB0DSvBzAP1Fw3UGRa9/view?usp=drive_link) — PyTorch profiler execution trace (Chrome trace format).  
+- [power_log.csv](static/power_log.csv) — Raw NVML power log with timestamp, power (W), GPU & memory utilization.
+
+The figure shows the GPU power consumption curve aligned with the profiler timeline.
+<p align="center">
+  <img src="static/GPU%20power.png" alt="GPU Power Trace" width="600">
+</p>
 
 ## 2. Simulation Framework
 We simulate communication and power behavior with:
