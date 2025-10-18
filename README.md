@@ -100,12 +100,20 @@ power_log.csv
 ```
 **Example outputs**:
 - [some-random-number.pt.trace.json](https://drive.google.com/file/d/13LliOcmkRFrh-EB0DSvBzAP1Fw3UGRa9/view?usp=drive_link) — PyTorch profiler execution trace (Chrome trace format).  
+
+<p align="center">
+  <img src="static/top10ops.png" alt=" Top10 Operations" width="800">
+</p>
+
+`The figure shows top 10 operations by duration.`
+
 - [power_log.csv](static/power_log.csv) — Raw NVML power log with timestamp, power (W), GPU & memory utilization.
 
-The figure shows the GPU power consumption curve aligned with the profiler timeline.
 <p align="center">
-  <img src="static/GPU%20power.png" alt="GPU Power Trace" width="600">
+  <img src="static/GPU%20power.png" alt="GPU Power Trace" width="800">
 </p>
+
+`The figure shows the GPU power consumption curve aligned with the profiler timeline.`
 
 ## 2. Simulation Framework
 We simulate communication and power behavior with:
