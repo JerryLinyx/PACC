@@ -41,7 +41,7 @@ Both the dataset used for fine-tuning and the Llama 3.2 3B base model are downlo
 | Stage | Task | Contribution|Status |
 |-------|------|--------| -------|
 | [ASTRA-Sim setup](#22-astra-sim-analytical-simulation-and-integration) | Analytical backend |All| ✅ Done  |
-| [Real trace collection](#1-real-training-framework) | PyTorch Profiler + Unsloth |Yuxuan Lin, Jiayu Zhou | ✅ Done |
+| [Real trace collection](#1-real-training-framework) | PyTorch Profiler + Unsloth (See [Results Sample](#results-sample)) |Yuxuan Lin, Jiayu Zhou | ✅ Done |
 | [Chakra ET generation](#2-simulation-framework)| For ASTRA-Sim input | Shufeng Chen, Boxiong Li | ✅ Done |
 | Power modeling | DVFS-aware communication |All| 🟡 In progress  |
 | ASTRA-Sim Integration | Power-aware backend |All| 🟡 In progress  |
