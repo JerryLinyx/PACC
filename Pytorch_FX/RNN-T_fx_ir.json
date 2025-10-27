@@ -1,0 +1,194 @@
+[
+  {
+    "name": "_feats",
+    "op": "placeholder",
+    "target": "_feats",
+    "args": "()",
+    "kwargs": "{}",
+    "shape": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "name": "_feat_lens",
+    "op": "placeholder",
+    "target": "_feat_lens",
+    "args": "()",
+    "kwargs": "{}",
+    "shape": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "name": "fixed_feats",
+    "op": "get_attr",
+    "target": "fixed_feats",
+    "args": "()",
+    "kwargs": "{}",
+    "shape": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "name": "core_enc",
+    "op": "call_module",
+    "target": "core.enc",
+    "args": "(fixed_feats,)",
+    "kwargs": "{}",
+    "shape": [
+      [
+        16,
+        512,
+        256
+      ],
+      null
+    ],
+    "dtype": [
+      "torch.float32",
+      null
+    ]
+  },
+  {
+    "name": "getitem",
+    "op": "call_function",
+    "target": "<built-in function getitem>",
+    "args": "(core_enc, 0)",
+    "kwargs": "{}",
+    "shape": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "name": "getitem_1",
+    "op": "call_function",
+    "target": "<built-in function getitem>",
+    "args": "(core_enc, 1)",
+    "kwargs": "{}",
+    "shape": [
+      [
+        3,
+        16,
+        256
+      ],
+      [
+        3,
+        16,
+        256
+      ]
+    ],
+    "dtype": [
+      "torch.float32",
+      "torch.float32"
+    ]
+  },
+  {
+    "name": "core_proj",
+    "op": "call_module",
+    "target": "core.proj",
+    "args": "(getitem,)",
+    "kwargs": "{}",
+    "shape": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "name": "output",
+    "op": "output",
+    "target": "output",
+    "args": "(core_proj,)",
+    "kwargs": "{}",
+    "shape": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+]

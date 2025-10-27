@@ -1,0 +1,149 @@
+[
+  {
+    "name": "_images_bchw",
+    "op": "placeholder",
+    "target": "_images_bchw",
+    "args": "()",
+    "kwargs": "{}",
+    "shape": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "name": "_tensor_constant0",
+    "op": "get_attr",
+    "target": "_tensor_constant0",
+    "args": "()",
+    "kwargs": "{}",
+    "shape": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "name": "_tensor_constant1",
+    "op": "get_attr",
+    "target": "_tensor_constant1",
+    "args": "()",
+    "kwargs": "{}",
+    "shape": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "name": "core",
+    "op": "call_module",
+    "target": "core",
+    "args": "([_tensor_constant0, _tensor_constant1],)",
+    "kwargs": "{}",
+    "shape": [
+      null,
+      null
+    ],
+    "dtype": [
+      null,
+      null
+    ]
+  },
+  {
+    "name": "getitem",
+    "op": "call_function",
+    "target": "<built-in function getitem>",
+    "args": "(core, 0)",
+    "kwargs": "{}"
+  },
+  {
+    "name": "getitem_1",
+    "op": "call_function",
+    "target": "<built-in function getitem>",
+    "args": "(getitem, 'scores')",
+    "kwargs": "{}",
+    "shape": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "name": "output",
+    "op": "output",
+    "target": "output",
+    "args": "(getitem_1,)",
+    "kwargs": "{}",
+    "shape": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+]

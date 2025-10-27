@@ -1,0 +1,2474 @@
+[
+  {
+    "name": "x",
+    "op": "placeholder",
+    "target": "x",
+    "args": "()",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      3,
+      224,
+      224
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "conv1",
+    "op": "call_module",
+    "target": "conv1",
+    "args": "(x,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      112,
+      112
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "bn1",
+    "op": "call_module",
+    "target": "bn1",
+    "args": "(conv1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      112,
+      112
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "relu",
+    "op": "call_module",
+    "target": "relu",
+    "args": "(bn1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      112,
+      112
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "maxpool",
+    "op": "call_module",
+    "target": "maxpool",
+    "args": "(relu,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_0_conv1",
+    "op": "call_module",
+    "target": "layer1.0.conv1",
+    "args": "(maxpool,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_0_bn1",
+    "op": "call_module",
+    "target": "layer1.0.bn1",
+    "args": "(layer1_0_conv1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_0_relu",
+    "op": "call_module",
+    "target": "layer1.0.relu",
+    "args": "(layer1_0_bn1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_0_conv2",
+    "op": "call_module",
+    "target": "layer1.0.conv2",
+    "args": "(layer1_0_relu,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_0_bn2",
+    "op": "call_module",
+    "target": "layer1.0.bn2",
+    "args": "(layer1_0_conv2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_0_relu_1",
+    "op": "call_module",
+    "target": "layer1.0.relu",
+    "args": "(layer1_0_bn2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_0_conv3",
+    "op": "call_module",
+    "target": "layer1.0.conv3",
+    "args": "(layer1_0_relu_1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_0_bn3",
+    "op": "call_module",
+    "target": "layer1.0.bn3",
+    "args": "(layer1_0_conv3,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_0_downsample_0",
+    "op": "call_module",
+    "target": "layer1.0.downsample.0",
+    "args": "(maxpool,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_0_downsample_1",
+    "op": "call_module",
+    "target": "layer1.0.downsample.1",
+    "args": "(layer1_0_downsample_0,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "add",
+    "op": "call_function",
+    "target": "<built-in function add>",
+    "args": "(layer1_0_bn3, layer1_0_downsample_1)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_0_relu_2",
+    "op": "call_module",
+    "target": "layer1.0.relu",
+    "args": "(add,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_1_conv1",
+    "op": "call_module",
+    "target": "layer1.1.conv1",
+    "args": "(layer1_0_relu_2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_1_bn1",
+    "op": "call_module",
+    "target": "layer1.1.bn1",
+    "args": "(layer1_1_conv1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_1_relu",
+    "op": "call_module",
+    "target": "layer1.1.relu",
+    "args": "(layer1_1_bn1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_1_conv2",
+    "op": "call_module",
+    "target": "layer1.1.conv2",
+    "args": "(layer1_1_relu,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_1_bn2",
+    "op": "call_module",
+    "target": "layer1.1.bn2",
+    "args": "(layer1_1_conv2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_1_relu_1",
+    "op": "call_module",
+    "target": "layer1.1.relu",
+    "args": "(layer1_1_bn2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_1_conv3",
+    "op": "call_module",
+    "target": "layer1.1.conv3",
+    "args": "(layer1_1_relu_1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_1_bn3",
+    "op": "call_module",
+    "target": "layer1.1.bn3",
+    "args": "(layer1_1_conv3,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "add_1",
+    "op": "call_function",
+    "target": "<built-in function add>",
+    "args": "(layer1_1_bn3, layer1_0_relu_2)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_1_relu_2",
+    "op": "call_module",
+    "target": "layer1.1.relu",
+    "args": "(add_1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_2_conv1",
+    "op": "call_module",
+    "target": "layer1.2.conv1",
+    "args": "(layer1_1_relu_2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_2_bn1",
+    "op": "call_module",
+    "target": "layer1.2.bn1",
+    "args": "(layer1_2_conv1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_2_relu",
+    "op": "call_module",
+    "target": "layer1.2.relu",
+    "args": "(layer1_2_bn1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_2_conv2",
+    "op": "call_module",
+    "target": "layer1.2.conv2",
+    "args": "(layer1_2_relu,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_2_bn2",
+    "op": "call_module",
+    "target": "layer1.2.bn2",
+    "args": "(layer1_2_conv2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_2_relu_1",
+    "op": "call_module",
+    "target": "layer1.2.relu",
+    "args": "(layer1_2_bn2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      64,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_2_conv3",
+    "op": "call_module",
+    "target": "layer1.2.conv3",
+    "args": "(layer1_2_relu_1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_2_bn3",
+    "op": "call_module",
+    "target": "layer1.2.bn3",
+    "args": "(layer1_2_conv3,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "add_2",
+    "op": "call_function",
+    "target": "<built-in function add>",
+    "args": "(layer1_2_bn3, layer1_1_relu_2)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer1_2_relu_2",
+    "op": "call_module",
+    "target": "layer1.2.relu",
+    "args": "(add_2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_0_conv1",
+    "op": "call_module",
+    "target": "layer2.0.conv1",
+    "args": "(layer1_2_relu_2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_0_bn1",
+    "op": "call_module",
+    "target": "layer2.0.bn1",
+    "args": "(layer2_0_conv1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_0_relu",
+    "op": "call_module",
+    "target": "layer2.0.relu",
+    "args": "(layer2_0_bn1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      56,
+      56
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_0_conv2",
+    "op": "call_module",
+    "target": "layer2.0.conv2",
+    "args": "(layer2_0_relu,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_0_bn2",
+    "op": "call_module",
+    "target": "layer2.0.bn2",
+    "args": "(layer2_0_conv2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_0_relu_1",
+    "op": "call_module",
+    "target": "layer2.0.relu",
+    "args": "(layer2_0_bn2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_0_conv3",
+    "op": "call_module",
+    "target": "layer2.0.conv3",
+    "args": "(layer2_0_relu_1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_0_bn3",
+    "op": "call_module",
+    "target": "layer2.0.bn3",
+    "args": "(layer2_0_conv3,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_0_downsample_0",
+    "op": "call_module",
+    "target": "layer2.0.downsample.0",
+    "args": "(layer1_2_relu_2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_0_downsample_1",
+    "op": "call_module",
+    "target": "layer2.0.downsample.1",
+    "args": "(layer2_0_downsample_0,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "add_3",
+    "op": "call_function",
+    "target": "<built-in function add>",
+    "args": "(layer2_0_bn3, layer2_0_downsample_1)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_0_relu_2",
+    "op": "call_module",
+    "target": "layer2.0.relu",
+    "args": "(add_3,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_1_conv1",
+    "op": "call_module",
+    "target": "layer2.1.conv1",
+    "args": "(layer2_0_relu_2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_1_bn1",
+    "op": "call_module",
+    "target": "layer2.1.bn1",
+    "args": "(layer2_1_conv1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_1_relu",
+    "op": "call_module",
+    "target": "layer2.1.relu",
+    "args": "(layer2_1_bn1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_1_conv2",
+    "op": "call_module",
+    "target": "layer2.1.conv2",
+    "args": "(layer2_1_relu,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_1_bn2",
+    "op": "call_module",
+    "target": "layer2.1.bn2",
+    "args": "(layer2_1_conv2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_1_relu_1",
+    "op": "call_module",
+    "target": "layer2.1.relu",
+    "args": "(layer2_1_bn2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_1_conv3",
+    "op": "call_module",
+    "target": "layer2.1.conv3",
+    "args": "(layer2_1_relu_1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_1_bn3",
+    "op": "call_module",
+    "target": "layer2.1.bn3",
+    "args": "(layer2_1_conv3,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "add_4",
+    "op": "call_function",
+    "target": "<built-in function add>",
+    "args": "(layer2_1_bn3, layer2_0_relu_2)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_1_relu_2",
+    "op": "call_module",
+    "target": "layer2.1.relu",
+    "args": "(add_4,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_2_conv1",
+    "op": "call_module",
+    "target": "layer2.2.conv1",
+    "args": "(layer2_1_relu_2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_2_bn1",
+    "op": "call_module",
+    "target": "layer2.2.bn1",
+    "args": "(layer2_2_conv1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_2_relu",
+    "op": "call_module",
+    "target": "layer2.2.relu",
+    "args": "(layer2_2_bn1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_2_conv2",
+    "op": "call_module",
+    "target": "layer2.2.conv2",
+    "args": "(layer2_2_relu,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_2_bn2",
+    "op": "call_module",
+    "target": "layer2.2.bn2",
+    "args": "(layer2_2_conv2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_2_relu_1",
+    "op": "call_module",
+    "target": "layer2.2.relu",
+    "args": "(layer2_2_bn2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_2_conv3",
+    "op": "call_module",
+    "target": "layer2.2.conv3",
+    "args": "(layer2_2_relu_1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_2_bn3",
+    "op": "call_module",
+    "target": "layer2.2.bn3",
+    "args": "(layer2_2_conv3,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "add_5",
+    "op": "call_function",
+    "target": "<built-in function add>",
+    "args": "(layer2_2_bn3, layer2_1_relu_2)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_2_relu_2",
+    "op": "call_module",
+    "target": "layer2.2.relu",
+    "args": "(add_5,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_3_conv1",
+    "op": "call_module",
+    "target": "layer2.3.conv1",
+    "args": "(layer2_2_relu_2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_3_bn1",
+    "op": "call_module",
+    "target": "layer2.3.bn1",
+    "args": "(layer2_3_conv1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_3_relu",
+    "op": "call_module",
+    "target": "layer2.3.relu",
+    "args": "(layer2_3_bn1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_3_conv2",
+    "op": "call_module",
+    "target": "layer2.3.conv2",
+    "args": "(layer2_3_relu,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_3_bn2",
+    "op": "call_module",
+    "target": "layer2.3.bn2",
+    "args": "(layer2_3_conv2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_3_relu_1",
+    "op": "call_module",
+    "target": "layer2.3.relu",
+    "args": "(layer2_3_bn2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      128,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_3_conv3",
+    "op": "call_module",
+    "target": "layer2.3.conv3",
+    "args": "(layer2_3_relu_1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_3_bn3",
+    "op": "call_module",
+    "target": "layer2.3.bn3",
+    "args": "(layer2_3_conv3,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "add_6",
+    "op": "call_function",
+    "target": "<built-in function add>",
+    "args": "(layer2_3_bn3, layer2_2_relu_2)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer2_3_relu_2",
+    "op": "call_module",
+    "target": "layer2.3.relu",
+    "args": "(add_6,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_0_conv1",
+    "op": "call_module",
+    "target": "layer3.0.conv1",
+    "args": "(layer2_3_relu_2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_0_bn1",
+    "op": "call_module",
+    "target": "layer3.0.bn1",
+    "args": "(layer3_0_conv1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_0_relu",
+    "op": "call_module",
+    "target": "layer3.0.relu",
+    "args": "(layer3_0_bn1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      28,
+      28
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_0_conv2",
+    "op": "call_module",
+    "target": "layer3.0.conv2",
+    "args": "(layer3_0_relu,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_0_bn2",
+    "op": "call_module",
+    "target": "layer3.0.bn2",
+    "args": "(layer3_0_conv2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_0_relu_1",
+    "op": "call_module",
+    "target": "layer3.0.relu",
+    "args": "(layer3_0_bn2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_0_conv3",
+    "op": "call_module",
+    "target": "layer3.0.conv3",
+    "args": "(layer3_0_relu_1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_0_bn3",
+    "op": "call_module",
+    "target": "layer3.0.bn3",
+    "args": "(layer3_0_conv3,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_0_downsample_0",
+    "op": "call_module",
+    "target": "layer3.0.downsample.0",
+    "args": "(layer2_3_relu_2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_0_downsample_1",
+    "op": "call_module",
+    "target": "layer3.0.downsample.1",
+    "args": "(layer3_0_downsample_0,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "add_7",
+    "op": "call_function",
+    "target": "<built-in function add>",
+    "args": "(layer3_0_bn3, layer3_0_downsample_1)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_0_relu_2",
+    "op": "call_module",
+    "target": "layer3.0.relu",
+    "args": "(add_7,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_1_conv1",
+    "op": "call_module",
+    "target": "layer3.1.conv1",
+    "args": "(layer3_0_relu_2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_1_bn1",
+    "op": "call_module",
+    "target": "layer3.1.bn1",
+    "args": "(layer3_1_conv1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_1_relu",
+    "op": "call_module",
+    "target": "layer3.1.relu",
+    "args": "(layer3_1_bn1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_1_conv2",
+    "op": "call_module",
+    "target": "layer3.1.conv2",
+    "args": "(layer3_1_relu,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_1_bn2",
+    "op": "call_module",
+    "target": "layer3.1.bn2",
+    "args": "(layer3_1_conv2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_1_relu_1",
+    "op": "call_module",
+    "target": "layer3.1.relu",
+    "args": "(layer3_1_bn2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_1_conv3",
+    "op": "call_module",
+    "target": "layer3.1.conv3",
+    "args": "(layer3_1_relu_1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_1_bn3",
+    "op": "call_module",
+    "target": "layer3.1.bn3",
+    "args": "(layer3_1_conv3,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "add_8",
+    "op": "call_function",
+    "target": "<built-in function add>",
+    "args": "(layer3_1_bn3, layer3_0_relu_2)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_1_relu_2",
+    "op": "call_module",
+    "target": "layer3.1.relu",
+    "args": "(add_8,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_2_conv1",
+    "op": "call_module",
+    "target": "layer3.2.conv1",
+    "args": "(layer3_1_relu_2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_2_bn1",
+    "op": "call_module",
+    "target": "layer3.2.bn1",
+    "args": "(layer3_2_conv1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_2_relu",
+    "op": "call_module",
+    "target": "layer3.2.relu",
+    "args": "(layer3_2_bn1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_2_conv2",
+    "op": "call_module",
+    "target": "layer3.2.conv2",
+    "args": "(layer3_2_relu,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_2_bn2",
+    "op": "call_module",
+    "target": "layer3.2.bn2",
+    "args": "(layer3_2_conv2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_2_relu_1",
+    "op": "call_module",
+    "target": "layer3.2.relu",
+    "args": "(layer3_2_bn2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_2_conv3",
+    "op": "call_module",
+    "target": "layer3.2.conv3",
+    "args": "(layer3_2_relu_1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_2_bn3",
+    "op": "call_module",
+    "target": "layer3.2.bn3",
+    "args": "(layer3_2_conv3,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "add_9",
+    "op": "call_function",
+    "target": "<built-in function add>",
+    "args": "(layer3_2_bn3, layer3_1_relu_2)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_2_relu_2",
+    "op": "call_module",
+    "target": "layer3.2.relu",
+    "args": "(add_9,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_3_conv1",
+    "op": "call_module",
+    "target": "layer3.3.conv1",
+    "args": "(layer3_2_relu_2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_3_bn1",
+    "op": "call_module",
+    "target": "layer3.3.bn1",
+    "args": "(layer3_3_conv1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_3_relu",
+    "op": "call_module",
+    "target": "layer3.3.relu",
+    "args": "(layer3_3_bn1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_3_conv2",
+    "op": "call_module",
+    "target": "layer3.3.conv2",
+    "args": "(layer3_3_relu,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_3_bn2",
+    "op": "call_module",
+    "target": "layer3.3.bn2",
+    "args": "(layer3_3_conv2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_3_relu_1",
+    "op": "call_module",
+    "target": "layer3.3.relu",
+    "args": "(layer3_3_bn2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_3_conv3",
+    "op": "call_module",
+    "target": "layer3.3.conv3",
+    "args": "(layer3_3_relu_1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_3_bn3",
+    "op": "call_module",
+    "target": "layer3.3.bn3",
+    "args": "(layer3_3_conv3,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "add_10",
+    "op": "call_function",
+    "target": "<built-in function add>",
+    "args": "(layer3_3_bn3, layer3_2_relu_2)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_3_relu_2",
+    "op": "call_module",
+    "target": "layer3.3.relu",
+    "args": "(add_10,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_4_conv1",
+    "op": "call_module",
+    "target": "layer3.4.conv1",
+    "args": "(layer3_3_relu_2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_4_bn1",
+    "op": "call_module",
+    "target": "layer3.4.bn1",
+    "args": "(layer3_4_conv1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_4_relu",
+    "op": "call_module",
+    "target": "layer3.4.relu",
+    "args": "(layer3_4_bn1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_4_conv2",
+    "op": "call_module",
+    "target": "layer3.4.conv2",
+    "args": "(layer3_4_relu,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_4_bn2",
+    "op": "call_module",
+    "target": "layer3.4.bn2",
+    "args": "(layer3_4_conv2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_4_relu_1",
+    "op": "call_module",
+    "target": "layer3.4.relu",
+    "args": "(layer3_4_bn2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_4_conv3",
+    "op": "call_module",
+    "target": "layer3.4.conv3",
+    "args": "(layer3_4_relu_1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_4_bn3",
+    "op": "call_module",
+    "target": "layer3.4.bn3",
+    "args": "(layer3_4_conv3,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "add_11",
+    "op": "call_function",
+    "target": "<built-in function add>",
+    "args": "(layer3_4_bn3, layer3_3_relu_2)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_4_relu_2",
+    "op": "call_module",
+    "target": "layer3.4.relu",
+    "args": "(add_11,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_5_conv1",
+    "op": "call_module",
+    "target": "layer3.5.conv1",
+    "args": "(layer3_4_relu_2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_5_bn1",
+    "op": "call_module",
+    "target": "layer3.5.bn1",
+    "args": "(layer3_5_conv1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_5_relu",
+    "op": "call_module",
+    "target": "layer3.5.relu",
+    "args": "(layer3_5_bn1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_5_conv2",
+    "op": "call_module",
+    "target": "layer3.5.conv2",
+    "args": "(layer3_5_relu,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_5_bn2",
+    "op": "call_module",
+    "target": "layer3.5.bn2",
+    "args": "(layer3_5_conv2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_5_relu_1",
+    "op": "call_module",
+    "target": "layer3.5.relu",
+    "args": "(layer3_5_bn2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      256,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_5_conv3",
+    "op": "call_module",
+    "target": "layer3.5.conv3",
+    "args": "(layer3_5_relu_1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_5_bn3",
+    "op": "call_module",
+    "target": "layer3.5.bn3",
+    "args": "(layer3_5_conv3,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "add_12",
+    "op": "call_function",
+    "target": "<built-in function add>",
+    "args": "(layer3_5_bn3, layer3_4_relu_2)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer3_5_relu_2",
+    "op": "call_module",
+    "target": "layer3.5.relu",
+    "args": "(add_12,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1024,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_0_conv1",
+    "op": "call_module",
+    "target": "layer4.0.conv1",
+    "args": "(layer3_5_relu_2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_0_bn1",
+    "op": "call_module",
+    "target": "layer4.0.bn1",
+    "args": "(layer4_0_conv1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_0_relu",
+    "op": "call_module",
+    "target": "layer4.0.relu",
+    "args": "(layer4_0_bn1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      14,
+      14
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_0_conv2",
+    "op": "call_module",
+    "target": "layer4.0.conv2",
+    "args": "(layer4_0_relu,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_0_bn2",
+    "op": "call_module",
+    "target": "layer4.0.bn2",
+    "args": "(layer4_0_conv2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_0_relu_1",
+    "op": "call_module",
+    "target": "layer4.0.relu",
+    "args": "(layer4_0_bn2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_0_conv3",
+    "op": "call_module",
+    "target": "layer4.0.conv3",
+    "args": "(layer4_0_relu_1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      2048,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_0_bn3",
+    "op": "call_module",
+    "target": "layer4.0.bn3",
+    "args": "(layer4_0_conv3,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      2048,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_0_downsample_0",
+    "op": "call_module",
+    "target": "layer4.0.downsample.0",
+    "args": "(layer3_5_relu_2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      2048,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_0_downsample_1",
+    "op": "call_module",
+    "target": "layer4.0.downsample.1",
+    "args": "(layer4_0_downsample_0,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      2048,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "add_13",
+    "op": "call_function",
+    "target": "<built-in function add>",
+    "args": "(layer4_0_bn3, layer4_0_downsample_1)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      2048,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_0_relu_2",
+    "op": "call_module",
+    "target": "layer4.0.relu",
+    "args": "(add_13,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      2048,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_1_conv1",
+    "op": "call_module",
+    "target": "layer4.1.conv1",
+    "args": "(layer4_0_relu_2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_1_bn1",
+    "op": "call_module",
+    "target": "layer4.1.bn1",
+    "args": "(layer4_1_conv1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_1_relu",
+    "op": "call_module",
+    "target": "layer4.1.relu",
+    "args": "(layer4_1_bn1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_1_conv2",
+    "op": "call_module",
+    "target": "layer4.1.conv2",
+    "args": "(layer4_1_relu,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_1_bn2",
+    "op": "call_module",
+    "target": "layer4.1.bn2",
+    "args": "(layer4_1_conv2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_1_relu_1",
+    "op": "call_module",
+    "target": "layer4.1.relu",
+    "args": "(layer4_1_bn2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_1_conv3",
+    "op": "call_module",
+    "target": "layer4.1.conv3",
+    "args": "(layer4_1_relu_1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      2048,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_1_bn3",
+    "op": "call_module",
+    "target": "layer4.1.bn3",
+    "args": "(layer4_1_conv3,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      2048,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "add_14",
+    "op": "call_function",
+    "target": "<built-in function add>",
+    "args": "(layer4_1_bn3, layer4_0_relu_2)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      2048,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_1_relu_2",
+    "op": "call_module",
+    "target": "layer4.1.relu",
+    "args": "(add_14,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      2048,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_2_conv1",
+    "op": "call_module",
+    "target": "layer4.2.conv1",
+    "args": "(layer4_1_relu_2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_2_bn1",
+    "op": "call_module",
+    "target": "layer4.2.bn1",
+    "args": "(layer4_2_conv1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_2_relu",
+    "op": "call_module",
+    "target": "layer4.2.relu",
+    "args": "(layer4_2_bn1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_2_conv2",
+    "op": "call_module",
+    "target": "layer4.2.conv2",
+    "args": "(layer4_2_relu,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_2_bn2",
+    "op": "call_module",
+    "target": "layer4.2.bn2",
+    "args": "(layer4_2_conv2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_2_relu_1",
+    "op": "call_module",
+    "target": "layer4.2.relu",
+    "args": "(layer4_2_bn2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      512,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_2_conv3",
+    "op": "call_module",
+    "target": "layer4.2.conv3",
+    "args": "(layer4_2_relu_1,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      2048,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_2_bn3",
+    "op": "call_module",
+    "target": "layer4.2.bn3",
+    "args": "(layer4_2_conv3,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      2048,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "add_15",
+    "op": "call_function",
+    "target": "<built-in function add>",
+    "args": "(layer4_2_bn3, layer4_1_relu_2)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      2048,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "layer4_2_relu_2",
+    "op": "call_module",
+    "target": "layer4.2.relu",
+    "args": "(add_15,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      2048,
+      7,
+      7
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "avgpool",
+    "op": "call_module",
+    "target": "avgpool",
+    "args": "(layer4_2_relu_2,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      2048,
+      1,
+      1
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "flatten",
+    "op": "call_function",
+    "target": "<built-in method flatten of type object at 0x00007FFF7F9E78E0>",
+    "args": "(avgpool, 1)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      2048
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "fc",
+    "op": "call_module",
+    "target": "fc",
+    "args": "(flatten,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1000
+    ],
+    "dtype": "torch.float32"
+  },
+  {
+    "name": "output",
+    "op": "output",
+    "target": "output",
+    "args": "(fc,)",
+    "kwargs": "{}",
+    "shape": [
+      32,
+      1000
+    ],
+    "dtype": "torch.float32"
+  }
+]

@@ -1,0 +1,109 @@
+[
+  {
+    "name": "_input_ids",
+    "op": "placeholder",
+    "target": "_input_ids",
+    "args": "()",
+    "kwargs": "{}",
+    "shape": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "name": "fixed_input_ids",
+    "op": "get_attr",
+    "target": "fixed_input_ids",
+    "args": "()",
+    "kwargs": "{}",
+    "shape": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "name": "core",
+    "op": "call_module",
+    "target": "core",
+    "args": "()",
+    "kwargs": "{'input_ids': fixed_input_ids}"
+  },
+  {
+    "name": "getattr_1",
+    "op": "call_function",
+    "target": "<built-in function getattr>",
+    "args": "(core, 'logits')",
+    "kwargs": "{}",
+    "shape": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "name": "output",
+    "op": "output",
+    "target": "output",
+    "args": "(getattr_1,)",
+    "kwargs": "{}",
+    "shape": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "dtype": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+]
