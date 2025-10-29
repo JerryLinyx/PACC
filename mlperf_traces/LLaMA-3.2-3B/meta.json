@@ -1,0 +1,10 @@
+{
+  "model": "LLaMA-3.2-3B",
+  "steps": 20,
+  "notes": "Causal LM (FP16), short generation",
+  "trace_dir": "/content/gdrive/My Drive/mlperf_traces/LLaMA-3.2-3B",
+  "power_log": "/content/gdrive/My Drive/mlperf_traces/LLaMA-3.2-3B/power_LLaMA-3.2-3B.csv",
+  "device": "NVIDIA A100-SXM4-40GB",
+  "dtype": "amp",
+  "iters": 20
+}
