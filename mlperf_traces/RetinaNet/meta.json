@@ -1,0 +1,10 @@
+{
+  "model": "RetinaNet",
+  "steps": 20,
+  "notes": "Object detection, 640x640, list of images len=2",
+  "trace_dir": "/content/gdrive/My Drive/mlperf_traces/RetinaNet",
+  "power_log": "/content/gdrive/My Drive/mlperf_traces/RetinaNet/power_RetinaNet.csv",
+  "device": "NVIDIA A100-SXM4-40GB",
+  "dtype": "amp",
+  "iters": 20
+}
