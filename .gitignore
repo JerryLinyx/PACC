@@ -1,7 +1,7 @@
 # 这是一个为 Python 项目准备的 .gitignore 文件
 
-# 0. 项目特地
-mlperf_traces/
+# 0. 项目特定的忽略规则
+unsloth_compiled_cache/
 
 # 1. 关键：环境变量和密钥
 # 永远不要提交包含敏感信息（API 密钥、数据库密码等）的文件。
