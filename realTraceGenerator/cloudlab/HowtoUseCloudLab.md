@@ -143,14 +143,22 @@ PY
 ```
 
 
-Install necessary stack
-```bash
-conda install jupyter matplotlib numpy pandas scikit-learn tqdm -y
-```
-
-Configure Git
+Setup git repo
 ```bash
 conda install git
 git config --global user.name "Yuxuan Lin"
 git config --global user.email "yl6061@columbia.edu"
+git clone https://github.com/EECS6894/power-aware-communication.git pacc
+cd pacc
+git pull
+```
+
+Install necessary packages
+```bash
+conda install jupyter matplotlib numpy pandas scikit-learn tqdm -y
+```
+
+```bash
+pip install --upgrade pip
+pip install transformers datasets accelerate bitsandbytes monai nibabel pynvml
 ```
