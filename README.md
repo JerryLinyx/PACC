@@ -79,7 +79,7 @@ We use [**Unsloth**](https://github.com/unslothai/unsloth) as the real training 
 - Easy to reproduce in Colab environments.
 
 #### Run Instruction
-Please open and run our [Colab Notebook](realTraceGenerator/colab/RealTraceGenerator%20of%20Llama3.2_3B-Conversational.ipynb) on a **free Tesla T4 Colab instance**:
+Please open and run our [Colab Notebook](TraceGen/colab/RealTraceGenerator%20of%20Llama3.2_3B-Conversational.ipynb) on a **free Tesla T4 Colab instance**:
 
 1. Navigate to **Runtime → Run all**.  
 2. All dependencies will be installed automatically.  
