@@ -15,6 +15,7 @@ class ModelId(Enum):
     RNNT = auto()
     GPTJ_6B = auto()
     LLAMA_3P2_3B = auto()
+    LLAMA3_FSDP_QLORA = auto()
 
 # ===== ModelSpec =====
 @dataclass
