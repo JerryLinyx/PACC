@@ -1,0 +1,12 @@
+{
+  "model": "BERT-Large-QA",
+  "steps": 20,
+  "notes": "SQuAD QA",
+  "trace_dir": "./mlperf_traces/BERT-Large-QA/rank0",
+  "power_log": "./mlperf_traces/BERT-Large-QA/rank0/power_BERT-Large-QA_rank0.csv",
+  "device": "Tesla V100S-PCIE-32GB",
+  "dtype": "amp",
+  "iters": 20,
+  "rank": 0,
+  "world_size": 1
+}
