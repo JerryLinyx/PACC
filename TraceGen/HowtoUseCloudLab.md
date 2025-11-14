@@ -159,5 +159,27 @@ conda install jupyter matplotlib numpy pandas scikit-learn tqdm -y
 
 ```bash
 pip install --upgrade pip
-pip install transformers datasets accelerate bitsandbytes monai nibabel pynvml seaborn
+pip install transformers datasets accelerate bitsandbytes monai nibabel pynvml seaborn peft unsloth
 ```
+
+```bash
+peft unsloth
+```
+
+Run
+```bash
+CUDA_VISIBLE_DEVICES=0,1 torchrun --nproc_per_node=2 r7525TrainTraceGen.py
+```
+
+## Appendix
+
+See disk use
+```
+df -h
+```
+
+Use Huggingface
+```bash
+huggingface-cli login
+huggingface-cli whoami
+export HF_TOKEN=$(cat ~/.cache/huggingface/token)
