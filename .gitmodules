@@ -1,0 +1,3 @@
+[submodule "external/HolisticTraceAnalysis"]
+	path = external/HolisticTraceAnalysis
+	url = https://github.com/facebookresearch/HolisticTraceAnalysis.git
