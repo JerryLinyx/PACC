@@ -171,6 +171,37 @@ Run
 CUDA_VISIBLE_DEVICES=0,1 torchrun --nproc_per_node=2 r7525TrainTraceGen.py
 ```
 
+In pacc
+```bash
+cd ~/pacc
+```
+
+Install the Chakra and Param.
+```bash
+$ git clone --recurse-submodules git@github.com:mlcommons/chakra.git
+$ cd chakra
+$ pip3 install .
+
+$ git clone git@github.com:facebookresearch/param.git
+$ cd param/et_replay
+$ git checkout 7b19f586dd8b267333114992833a0d7e0d601630
+$ pip install .
+
+$ chakra_trace_link --chakra-host-trace /path/to/chakra_host_trace --chakra-device-trace /path/to/chakra_device_trace --output-file /path/to/chakra_host_device_trace.json
+$ chakra_converter PyTorch --input /path/to/chakra_host_device_trace.json --output /path/to/chakra_trace
+```
+
+```bash
+cd TraceGen/mlperf_traces/LLaMA3-3B-FSDP-QLoRA/rank0
+chakra_trace_link --rank 0 --chakra-host-trace host_0.json --chakra-device-trace device_0.json --output-file chakra_host_device_trace_0.json
+chakra_converter PyTorch --input chakra_host_device_trace_0.json --output chakra_trace_0
+
+
+cd TraceGen/mlperf_traces/LLaMA3-3B-FSDP-QLoRA/rank1
+chakra_trace_link --rank 1 --chakra-host-trace host_1.json --chakra-device-trace device_1.json --output-file chakra_host_device_trace_1.json
+chakra_converter PyTorch --input chakra_host_device_trace_1.json --output chakra_trace_1
+```
+
 ## Appendix
 
 See disk use
@@ -183,3 +214,4 @@ Use Huggingface
 huggingface-cli login
 huggingface-cli whoami
 export HF_TOKEN=$(cat ~/.cache/huggingface/token)
+```
