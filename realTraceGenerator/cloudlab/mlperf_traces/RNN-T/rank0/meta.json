@@ -1,0 +1,12 @@
+{
+  "model": "RNN-T",
+  "steps": 20,
+  "notes": "ASR Emformer RNNT, 3s audio, batch=1",
+  "trace_dir": "./mlperf_traces/RNN-T/rank0",
+  "power_log": "./mlperf_traces/RNN-T/rank0/power_RNN-T_rank0.csv",
+  "device": "Tesla V100S-PCIE-32GB",
+  "dtype": "amp",
+  "iters": 20,
+  "rank": 0,
+  "world_size": 1
+}

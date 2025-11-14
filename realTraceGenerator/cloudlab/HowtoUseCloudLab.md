@@ -110,7 +110,6 @@ Accept TOS (required on CloudLab):
 ```bash
 conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main
 conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
-
 ```
 
 ### 3. Create Training Environment
@@ -160,5 +159,5 @@ conda install jupyter matplotlib numpy pandas scikit-learn tqdm -y
 
 ```bash
 pip install --upgrade pip
-pip install transformers datasets accelerate bitsandbytes monai nibabel pynvml
+pip install transformers datasets accelerate bitsandbytes monai nibabel pynvml seaborn
 ```
