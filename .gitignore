@@ -1,0 +1,95 @@
+# 这是一个为 Python 项目准备的 .gitignore 文件
+
+# 0. 项目特地
+mlperf_traces/
+
+# 1. 关键：环境变量和密钥
+# 永远不要提交包含敏感信息（API 密钥、数据库密码等）的文件。
+.env
+.env.*
+*.env
+
+# 2. Python 虚拟环境
+# 忽略整个虚拟环境目录
+env/
+venv/
+.env/
+.venv/
+
+# 3. Python 字节码和缓存
+# 编译后的 Python 文件和缓存目录
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 4. Python 打包和分发
+# 打包时生成的文件和目录
+build/
+dist/
+sdist/
+wheels/
+*.egg-info/
+*.egg
+*.whl
+
+# 5. 测试与覆盖率
+# 测试工具（如 pytest, coverage.py）生成的缓存和报告
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+nosetests.xml
+coverage.xml
+*.cover
+.tox/
+
+# 6. IDE 和编辑器配置
+# 忽略特定于编辑器的设置，让团队成员使用自己的配置
+
+# VS Code
+.vscode/
+# 注意：有些团队选择保留 .vscode/settings.json 以统一风格，
+# 如果您想这样做，可以在 .vscode/ 目录下创建一个 .gitignore 文件，内容为:
+# *
+# !settings.json
+
+# PyCharm / IntelliJ
+.idea/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*.swn
+
+# 7. 操作系统（OS）生成的文件
+# macOS
+.DS_Store
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# 8. 日志文件
+# 忽略所有 .log 文件和 logs/ 目录
+*.log
+logs/
+*.log.*
+
+# 9. 本地数据库 (例如开发时使用的 SQLite)
+*.sqlite
+*.sqlite3
+db.sqlite3
+
+# 10. Jupyter Notebook 检查点
+.ipynb_checkpoints/
+
+# 11. Flask / Django 特定文件
+instance/ # Flask 中常用于存放本地配置和数据库
+
