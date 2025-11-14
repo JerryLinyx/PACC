@@ -8,7 +8,7 @@ This guide explains how to configure multi-GPU-accelerated [CloudLab](https://ww
 
 ---
 
-## c4130 – Wisconsin
+### c4130 – Wisconsin
 
 | Component | Specification |
 |----------|---------------|
@@ -21,7 +21,7 @@ This guide explains how to configure multi-GPU-accelerated [CloudLab](https://ww
 
 ---
 
-## r7525 – Clemson
+### r7525 – Clemson
 
 | Component | Specification |
 |----------|---------------|
@@ -36,8 +36,8 @@ This guide explains how to configure multi-GPU-accelerated [CloudLab](https://ww
 
 ---
 
-For available node, see [Available Hardware](https://www.cloudlab.us/portal-hardware.php)
-Next section use R7525 as an example, but steps are identical for C4130 with minor differences
+For available node, see [Available Hardware](https://www.cloudlab.us/portal-hardware.php).
+Next section will use R7525 as an example, but steps are identical for C4130 with minor differences.
 
 ## Use R7525@Clemson
 
