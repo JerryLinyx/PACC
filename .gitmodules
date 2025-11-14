@@ -1,3 +1,9 @@
 [submodule "external/HolisticTraceAnalysis"]
 	path = external/HolisticTraceAnalysis
 	url = https://github.com/facebookresearch/HolisticTraceAnalysis.git
+[submodule "external/chakra"]
+	path = external/chakra
+	url = https://github.com/mlcommons/chakra.git
+[submodule "external/param"]
+	path = external/param
+	url = https://github.com/facebookresearch/param.git
