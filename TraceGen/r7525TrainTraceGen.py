@@ -37,8 +37,8 @@ TRACE_ROOT = os.environ.get("MLPERF_TRACE_ROOT", "./mlperf_traces")
 # ======= 单个模型的 Trace 生成（训练版） =======
 def generate_trace_for_model(spec: ModelSpec, root: str = TRACE_ROOT):
     """
-    针对一个模型运行若干 training step：
-      - 使用 FSDP/LoRA 训练（forward + backward + optimizer.step）
+    针对一个模型运行若干 training step:
+      - 使用 FSDP/LoRA 训练 (forward + backward + optimizer.step)
       - 通过 torch.profiler + ExecutionTraceObserver 记录 ET + Kineto trace
       - 用 NVML power_logger 记录功耗
     """
