@@ -1,0 +1,12 @@
+{
+  "model": "Mistral-7B-v0.3-FSDP-QLoRA",
+  "steps": 5,
+  "notes": "7B QLoRA FP16 + FSDP",
+  "trace_dir": "./mlperf_traces/Mistral-7B-v0.3-FSDP-QLoRA/rank1",
+  "power_log": "./mlperf_traces/Mistral-7B-v0.3-FSDP-QLoRA/rank1/power_Mistral-7B-v0.3-FSDP-QLoRA_rank1.csv",
+  "device": "Tesla V100S-PCIE-32GB",
+  "dtype": "fp16+FSDP(use_orig_params)+LoRA",
+  "iters": 5,
+  "rank": 1,
+  "world_size": 2
+}

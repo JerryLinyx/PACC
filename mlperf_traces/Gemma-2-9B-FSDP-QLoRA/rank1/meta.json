@@ -1,0 +1,12 @@
+{
+  "model": "Gemma-2-9B-FSDP-QLoRA",
+  "steps": 5,
+  "notes": "9B QLoRA FP16 + FSDP",
+  "trace_dir": "./mlperf_traces/Gemma-2-9B-FSDP-QLoRA/rank1",
+  "power_log": "./mlperf_traces/Gemma-2-9B-FSDP-QLoRA/rank1/power_Gemma-2-9B-FSDP-QLoRA_rank1.csv",
+  "device": "Tesla V100S-PCIE-32GB",
+  "dtype": "fp16+FSDP(use_orig_params)+LoRA",
+  "iters": 5,
+  "rank": 1,
+  "world_size": 2
+}

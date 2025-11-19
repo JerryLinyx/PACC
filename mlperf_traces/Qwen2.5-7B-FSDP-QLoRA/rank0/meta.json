@@ -1,0 +1,12 @@
+{
+  "model": "Qwen2.5-7B-FSDP-QLoRA",
+  "steps": 5,
+  "notes": "7B QLoRA FP16 + FSDP",
+  "trace_dir": "./mlperf_traces/Qwen2.5-7B-FSDP-QLoRA/rank0",
+  "power_log": "./mlperf_traces/Qwen2.5-7B-FSDP-QLoRA/rank0/power_Qwen2.5-7B-FSDP-QLoRA_rank0.csv",
+  "device": "Tesla V100S-PCIE-32GB",
+  "dtype": "fp16+FSDP(use_orig_params)+LoRA",
+  "iters": 5,
+  "rank": 0,
+  "world_size": 2
+}
