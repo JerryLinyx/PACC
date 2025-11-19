@@ -216,7 +216,7 @@ models_to_run = [
     # ModelId.MISTRAL_7B_FSDP_QLORA,
     # ModelId.GEMMA2_9B_FSDP_QLORA,
     # ModelId.QWEN2_5_7B_FSDP_QLORA,
-    ModelId.DEEPSEEK_R1_DISTILL_QWEN_7B_FSDP_QLORA,
+    # ModelId.DEEPSEEK_R1_DISTILL_QWEN_7B_FSDP_QLORA,
     # ModelId.RESNET50,
     # ModelId.BERT_LARGE_QA,
     # ModelId.GPTJ_6B,
