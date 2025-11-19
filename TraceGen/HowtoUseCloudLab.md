@@ -205,8 +205,12 @@ chakra_converter PyTorch --input chakra_host_device_trace_1.json --output chakra
 ## Appendix
 
 See disk use
-```
+```bash
 df -h
+```
+Clean
+```bash
+rm -rf ~/.cache
 ```
 
 Use Huggingface

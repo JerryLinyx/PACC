@@ -1,0 +1,12 @@
+{
+  "model": "DeepSeek-R1-Distill-Qwen-7B-FSDP-QLoRA",
+  "steps": 5,
+  "notes": "7B QLoRA FP16 + FSDP",
+  "trace_dir": "./mlperf_traces/DeepSeek-R1-Distill-Qwen-7B-FSDP-QLoRA/rank1",
+  "power_log": "./mlperf_traces/DeepSeek-R1-Distill-Qwen-7B-FSDP-QLoRA/rank1/power_DeepSeek-R1-Distill-Qwen-7B-FSDP-QLoRA_rank1.csv",
+  "device": "Tesla V100S-PCIE-32GB",
+  "dtype": "fp16+FSDP(use_orig_params)+LoRA",
+  "iters": 5,
+  "rank": 1,
+  "world_size": 2
+}

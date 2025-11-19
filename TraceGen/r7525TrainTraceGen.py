@@ -211,17 +211,17 @@ def generate_trace_for_model(spec: ModelSpec, root: str = TRACE_ROOT):
 
 # ========== 要运行的模型 ==========
 models_to_run = [
-    ModelId.LLAMA3_FSDP_QLORA,
-    ModelId.LLAMA3_1_8B_FSDP_QLORA,
-    ModelId.MISTRAL_7B_FSDP_QLORA,
-    ModelId.GEMMA2_9B_FSDP_QLORA,
-    ModelId.QWEN2_5_7B_FSDP_QLORA,
+    # ModelId.LLAMA3_FSDP_QLORA,
+    # ModelId.LLAMA3_1_8B_FSDP_QLORA,
+    # ModelId.MISTRAL_7B_FSDP_QLORA,
+    # ModelId.GEMMA2_9B_FSDP_QLORA,
+    # ModelId.QWEN2_5_7B_FSDP_QLORA,
     ModelId.DEEPSEEK_R1_DISTILL_QWEN_7B_FSDP_QLORA,
-    ModelId.RESNET50,
-    ModelId.BERT_LARGE_QA,
-    ModelId.GPTJ_6B,
-    ModelId.RETINANET,
-    ModelId.RNNT,
+    # ModelId.RESNET50,
+    # ModelId.BERT_LARGE_QA,
+    # ModelId.GPTJ_6B,
+    # ModelId.RETINANET,
+    # ModelId.RNNT,
 ]
 
 
