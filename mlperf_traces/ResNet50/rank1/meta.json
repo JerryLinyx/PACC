@@ -1,0 +1,12 @@
+{
+  "model": "ResNet50",
+  "steps": 20,
+  "notes": "Image classification, batch=8",
+  "trace_dir": "./mlperf_traces/ResNet50/rank1",
+  "power_log": "./mlperf_traces/ResNet50/rank1/power_ResNet50_rank1.csv",
+  "device": "Tesla V100S-PCIE-32GB",
+  "dtype": "fp16+FSDP(use_orig_params)+LoRA",
+  "iters": 20,
+  "rank": 1,
+  "world_size": 2
+}

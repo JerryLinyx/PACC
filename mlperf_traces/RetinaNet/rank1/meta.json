@@ -1,0 +1,12 @@
+{
+  "model": "RetinaNet",
+  "steps": 20,
+  "notes": "Object detection 640x640",
+  "trace_dir": "./mlperf_traces/RetinaNet/rank1",
+  "power_log": "./mlperf_traces/RetinaNet/rank1/power_RetinaNet_rank1.csv",
+  "device": "Tesla V100S-PCIE-32GB",
+  "dtype": "fp16+FSDP(use_orig_params)+LoRA",
+  "iters": 20,
+  "rank": 1,
+  "world_size": 2
+}
