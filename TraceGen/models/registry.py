@@ -16,6 +16,11 @@ class ModelId(Enum):
     GPTJ_6B = auto()
     LLAMA_3P2_3B = auto()
     LLAMA3_FSDP_QLORA = auto()
+    LLAMA3_1_8B_FSDP_QLORA = auto()
+    MISTRAL_7B_FSDP_QLORA = auto()
+    GEMMA2_9B_FSDP_QLORA = auto()
+    QWEN2_5_7B_FSDP_QLORA = auto()
+    DEEPSEEK_R1_DISTILL_QWEN_7B_FSDP_QLORA = auto()
 
 # ===== ModelSpec =====
 @dataclass

@@ -112,19 +112,40 @@ def generate_trace_for_model(spec: ModelSpec, root: str = TRACE_ROOT):
             outputs = model(*args, **batch)
 
         # ---- 5. Loss 计算 ----
-        if hasattr(outputs, "loss") and outputs.loss is not None:
+        # ---- 5. Loss 计算 ----
+        loss = None
+        if isinstance(outputs, dict):
+            # Case A: RetinaNet (returns dict of scalar losses in train mode)
+            # or other models returning dict
+            if "loss" in outputs:
+                loss = outputs["loss"]
+            else:
+                # Sum all values if they are scalars (RetinaNet style)
+                loss = sum(outputs.values())
+        elif hasattr(outputs, "loss") and outputs.loss is not None:
+            # Case B: HuggingFace models with loss computed
             loss = outputs.loss
-        else:
-            # 极端情况兜底：自己用 labels 计算交叉熵
-            logits = outputs.logits  # [B, L, V]
-            labels = batch["labels"].to(logits.device)
-            shift_logits = logits[..., :-1, :].contiguous()
-            shift_labels = labels[..., 1:].contiguous()
-            loss_fct = torch.nn.CrossEntropyLoss(ignore_index=-100)
-            loss = loss_fct(
-                shift_logits.view(-1, shift_logits.size(-1)),
-                shift_labels.view(-1),
-            )
+        
+        if loss is None:
+            # Case C: Output is logits (ResNet, or HF without labels)
+            # We need to compute loss manually using batch['labels']
+            logits = outputs.logits if hasattr(outputs, "logits") else outputs
+            
+            if "labels" in batch:
+                labels = batch["labels"].to(logits.device)
+                if logits.dim() == 2: # ResNet: [B, NumClasses]
+                    loss = torch.nn.functional.cross_entropy(logits, labels)
+                elif logits.dim() == 3: # RNNT / LM: [B, Seq, Vocab]
+                    # Flatten for CrossEntropy
+                    shift_logits = logits[..., :-1, :].contiguous()
+                    shift_labels = labels[..., 1:].contiguous()
+                    loss = torch.nn.functional.cross_entropy(
+                        shift_logits.view(-1, shift_logits.size(-1)),
+                        shift_labels.view(-1),
+                        ignore_index=-100
+                    )
+            else:
+                 raise RuntimeError("Could not compute loss: outputs has no loss, and batch has no labels.")
 
         # ---- 6. backward + step（这里会触发 NCCL 通信）----
         loss.backward()
@@ -191,6 +212,16 @@ def generate_trace_for_model(spec: ModelSpec, root: str = TRACE_ROOT):
 # ========== 要运行的模型 ==========
 models_to_run = [
     ModelId.LLAMA3_FSDP_QLORA,
+    ModelId.LLAMA3_1_8B_FSDP_QLORA,
+    ModelId.MISTRAL_7B_FSDP_QLORA,
+    ModelId.GEMMA2_9B_FSDP_QLORA,
+    ModelId.QWEN2_5_7B_FSDP_QLORA,
+    ModelId.DEEPSEEK_R1_DISTILL_QWEN_7B_FSDP_QLORA,
+    ModelId.RESNET50,
+    ModelId.BERT_LARGE_QA,
+    ModelId.GPTJ_6B,
+    ModelId.RETINANET,
+    ModelId.RNNT,
 ]
 
 

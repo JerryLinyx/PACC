@@ -1,6 +1,8 @@
 # models/rnnt.py
+import os
 import torch
 import torch.nn as nn
+from torch.distributed.fsdp import FullyShardedDataParallel as FSDP
 
 def load_rnnt():
     class MiniRNNT(nn.Module):
@@ -16,24 +18,53 @@ def load_rnnt():
                 hidden_dim, hidden_dim, 2, batch_first=True, bidirectional=True
             )
             self.fc = nn.Linear(hidden_dim * 2, num_classes)
-            self.softmax = nn.LogSoftmax(dim=-1)
+            # Remove LogSoftmax for CrossEntropyLoss (which expects logits)
+            # self.softmax = nn.LogSoftmax(dim=-1) 
 
         def forward(self, x):
-            x = x.transpose(1, 2)
+            # x: [B, T, C]
+            x = x.transpose(1, 2) # [B, C, T]
             x = self.conv(x)
-            x = x.transpose(1, 2)
+            x = x.transpose(1, 2) # [B, T', C]
             out, _ = self.encoder(x)
-            return self.softmax(self.fc(out))
+            return self.fc(out) # Return logits
 
-    model = MiniRNNT().eval()
+    # 1. Load Model (Training Mode)
+    model = MiniRNNT()
+    model.train()
+
+    # 2. Wrap in FSDP
+    local_rank = int(os.environ.get("LOCAL_RANK", "0"))
     if torch.cuda.is_available():
-        model = model.cuda()
+        device = torch.device(f"cuda:{local_rank}")
+        torch.cuda.set_device(device)
+        model = model.to(device)
+        device_id = device
+    else:
+        device = torch.device("cpu")
+        device_id = None
 
-    device = next(model.parameters()).device
+    fsdp_model = FSDP(
+        model,
+        device_id=device_id,
+        use_orig_params=True,
+    )
 
-    dummy = torch.randn(1, 300, 80, device=device)
-
+    # 3. Input Generator
     def input_fn():
-        return ((dummy,), {})
+        batch_size = 8
+        seq_len = 300
+        input_dim = 80
+        vocab_size = 29
+        
+        x = torch.randn(batch_size, seq_len, input_dim)
+        
+        # Output seq len after conv: 300 -> 150 -> 75
+        out_seq_len = 75 
+        
+        # Labels for CrossEntropy: [B, T']
+        y = torch.randint(0, vocab_size, (batch_size, out_seq_len))
+        
+        return ((x,), {"labels": y})
 
-    return model, input_fn
+    return fsdp_model, input_fn

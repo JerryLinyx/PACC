@@ -1,27 +1,57 @@
 # models/gptj.py
+import os
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
+from torch.distributed.fsdp import FullyShardedDataParallel as FSDP
 
 def load_gptj_6b():
-    tok = AutoTokenizer.from_pretrained("EleutherAI/gpt-j-6B")
+    model_id = "EleutherAI/gpt-j-6B"
+    tok = AutoTokenizer.from_pretrained(model_id)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
 
+    # 1. Load Model (Training Mode)
+    # Note: Not using load_in_8bit=True because FSDP + bitsandbytes 8bit is complex.
+    # Using FP16 instead to fit in memory (6B params ~12GB in FP16).
     model = AutoModelForCausalLM.from_pretrained(
-        "EleutherAI/gpt-j-6B",
-        load_in_8bit=True,
-        device_map="auto"
-    ).eval()
+        model_id,
+        torch_dtype=torch.float16,
+        low_cpu_mem_usage=True,
+    )
+    model.train()
+    model.config.use_cache = False
 
-    model.is_quantized_8bit = True
-
-    prompt = "Summarize: " + ("Machine learning performance benchmarking " * 40)
-    inputs = tok([prompt], return_tensors="pt", padding=True)
+    # 2. Wrap in FSDP
+    local_rank = int(os.environ.get("LOCAL_RANK", "0"))
     if torch.cuda.is_available():
-        inputs = {k: v.cuda() for k, v in inputs.items()}
+        device = torch.device(f"cuda:{local_rank}")
+        torch.cuda.set_device(device)
+        model = model.to(device)
+        device_id = device
+    else:
+        device = torch.device("cpu")
+        device_id = None
 
+    fsdp_model = FSDP(
+        model,
+        device_id=device_id,
+        use_orig_params=True,
+    )
+
+    # 3. Input Generator
     def input_fn():
-        kwargs = dict(max_new_tokens=64, do_sample=False, pad_token_id=tok.pad_token_id)
-        return ((), {**inputs, **kwargs})
+        batch_size = 2
+        seq_len = 512
+        
+        input_ids = torch.randint(0, tok.vocab_size, (batch_size, seq_len))
+        attention_mask = torch.ones((batch_size, seq_len), dtype=torch.long)
+        labels = input_ids.clone()
+        
+        batch = {
+            "input_ids": input_ids,
+            "attention_mask": attention_mask,
+            "labels": labels,
+        }
+        return ((), batch)
 
-    return model, input_fn
+    return fsdp_model, input_fn
