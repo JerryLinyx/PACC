@@ -19,6 +19,7 @@ def load_gptj_6b():
         low_cpu_mem_usage=True,
     )
     model.train()
+    model.gradient_checkpointing_enable()
     model.config.use_cache = False
 
     # 2. Wrap in FSDP
@@ -41,7 +42,7 @@ def load_gptj_6b():
     # 3. Input Generator
     def input_fn():
         batch_size = 1
-        seq_len = 256
+        seq_len = 128
         
         input_ids = torch.randint(0, tok.vocab_size, (batch_size, seq_len))
         attention_mask = torch.ones((batch_size, seq_len), dtype=torch.long)
