@@ -70,8 +70,8 @@ def _build_model(tokenizer: AutoTokenizer):
 # -------------------------- Alpaca 数据集 → batch 生成 --------------------------
 def _make_io_fn(
     tokenizer: AutoTokenizer,
-    max_length: int = 512,
-    batch_size: int = 4,
+    max_length: int = 256,
+    batch_size: int = 1,
     num_samples: int = 64,
 ):
     """

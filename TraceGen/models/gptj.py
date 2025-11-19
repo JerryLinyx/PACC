@@ -40,8 +40,8 @@ def load_gptj_6b():
 
     # 3. Input Generator
     def input_fn():
-        batch_size = 2
-        seq_len = 512
+        batch_size = 1
+        seq_len = 256
         
         input_ids = torch.randint(0, tok.vocab_size, (batch_size, seq_len))
         attention_mask = torch.ones((batch_size, seq_len), dtype=torch.long)

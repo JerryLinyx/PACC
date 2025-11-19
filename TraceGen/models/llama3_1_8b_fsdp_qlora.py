@@ -49,7 +49,7 @@ def _build_model(tokenizer: AutoTokenizer):
     model = model.half()
     return model
 
-def _make_io_fn(tokenizer: AutoTokenizer, max_length: int = 512, batch_size: int = 4, num_samples: int = 64):
+def _make_io_fn(tokenizer: AutoTokenizer, max_length: int = 256, batch_size: int = 1, num_samples: int = 64):
     raw_ds = load_dataset("yahma/alpaca-cleaned", split=f"train[:{num_samples}]")
     texts = []
     for ex in raw_ds:
