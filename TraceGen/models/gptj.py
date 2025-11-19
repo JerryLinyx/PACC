@@ -3,6 +3,7 @@ import os
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
 from torch.distributed.fsdp import FullyShardedDataParallel as FSDP
+from peft import LoraConfig, get_peft_model
 
 def load_gptj_6b():
     model_id = "EleutherAI/gpt-j-6B"
@@ -11,18 +12,33 @@ def load_gptj_6b():
         tok.pad_token = tok.eos_token
 
     # 1. Load Model (Training Mode)
-    # Note: Not using load_in_8bit=True because FSDP + bitsandbytes 8bit is complex.
-    # Using FP16 instead to fit in memory (6B params ~12GB in FP16).
+    # Using FP16 to fit in memory
     model = AutoModelForCausalLM.from_pretrained(
         model_id,
         torch_dtype=torch.float16,
         low_cpu_mem_usage=True,
     )
+    
+    # 2. Apply LoRA
+    # This drastically reduces trainable parameters and optimizer state memory
+    peft_config = LoraConfig(
+        task_type="CAUSAL_LM",
+        inference_mode=False,
+        r=16,
+        lora_alpha=32,
+        lora_dropout=0.05,
+        target_modules=["q_proj", "v_proj", "k_proj", "out_proj"],
+    )
+    model = get_peft_model(model, peft_config)
+    
     model.train()
     model.gradient_checkpointing_enable()
     model.config.use_cache = False
+    
+    # Ensure all params are consistent dtype (FP16)
+    model = model.half()
 
-    # 2. Wrap in FSDP
+    # 3. Wrap in FSDP
     local_rank = int(os.environ.get("LOCAL_RANK", "0"))
     if torch.cuda.is_available():
         device = torch.device(f"cuda:{local_rank}")
@@ -39,7 +55,7 @@ def load_gptj_6b():
         use_orig_params=True,
     )
 
-    # 3. Input Generator
+    # 4. Input Generator
     def input_fn():
         batch_size = 1
         seq_len = 128
