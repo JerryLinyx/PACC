@@ -21,7 +21,7 @@ def load_rnnt():
             # Remove LogSoftmax for CrossEntropyLoss (which expects logits)
             # self.softmax = nn.LogSoftmax(dim=-1) 
 
-        def forward(self, x):
+        def forward(self, x, labels=None):
             # x: [B, T, C]
             x = x.transpose(1, 2) # [B, C, T]
             x = self.conv(x)

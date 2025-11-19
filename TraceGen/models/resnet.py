@@ -1,8 +1,17 @@
 # models/resnet.py
 import os
 import torch
+import torch.nn as nn
 import torchvision
 from torch.distributed.fsdp import FullyShardedDataParallel as FSDP
+
+class ResNetWrapper(nn.Module):
+    def __init__(self, model):
+        super().__init__()
+        self.model = model
+    
+    def forward(self, x, labels=None):
+        return self.model(x)
 
 def load_resnet50():
     # 1. Load Model (Training Mode)
@@ -11,6 +20,9 @@ def load_resnet50():
     )
     # Ensure training mode
     model.train()
+    
+    # Wrap to accept 'labels' arg
+    model = ResNetWrapper(model)
 
     # 2. Wrap in FSDP
     local_rank = int(os.environ.get("LOCAL_RANK", "0"))
@@ -23,9 +35,6 @@ def load_resnet50():
         device = torch.device("cpu")
         device_id = None
 
-    # ResNet is simple enough that default wrapping usually works, 
-    # or we can just wrap the whole thing if it fits in GPU (ResNet50 fits easily).
-    # But for consistency with other models, let's wrap it.
     fsdp_model = FSDP(
         model,
         device_id=device_id,
@@ -41,9 +50,7 @@ def load_resnet50():
         y = torch.randint(0, 1000, (batch_size,))
         
         # Return args=(x,), batch={"labels": y}
-        # r7525TrainTraceGen calls model(*args, **batch) -> model(x, labels=y)??
-        # No, ResNet forward is model(x).
-        # So we pass x as arg, and labels in batch for the loss calculation logic we just added.
+        # model(*args, **batch) -> model(x, labels=y)
         return ((x,), {"labels": y})
 
     return fsdp_model, input_fn
