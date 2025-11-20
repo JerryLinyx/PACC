@@ -246,7 +246,6 @@ def main():
         # ModelId.BERT_LARGE_QA,
         # ModelId.RNNT,
         # ModelId.GPTJ_6B,
-        # ModelId.LLAMA_3P2_3B,
         # ModelId.LLAMA3_FSDP_QLORA,
         # ModelId.LLAMA3_1_8B_FSDP_QLORA,
         # ModelId.MISTRAL_7B_FSDP_QLORA,
