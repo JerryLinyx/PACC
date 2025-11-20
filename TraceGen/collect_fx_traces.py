@@ -186,10 +186,15 @@ def trace_model(spec: ModelSpec):
                 # Retry with tracing_mode="symbolic"
                 if rank == 0: print("  Attempting make_fx (symbolic)...")
                 try:
+                    from torch._subclasses.fake_tensor import FakeTensorMode
+                    
                     # Re-create context manager as the previous one might be exhausted/closed
                     ctx_retry = fsdp_model.summon_full_params(fsdp_model) if hasattr(fsdp_model, "summon_full_params") else nullcontext()
+                    
                     with ctx_retry:
-                        traced_model = make_fx(forward_wrapper, tracing_mode="symbolic")(*all_args)
+                        with FakeTensorMode(allow_non_fake_inputs=True) as fake_mode:
+                            traced_model = make_fx(forward_wrapper, tracing_mode="symbolic")(*all_args)
+                            
                     if rank == 0: print("  [SUCCESS] make_fx (symbolic)")
                 except Exception as e_sym:
                     if rank == 0: 
