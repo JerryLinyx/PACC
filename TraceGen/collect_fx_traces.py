@@ -29,10 +29,10 @@ if parent_dir not in sys.path:
     sys.path.insert(0, parent_dir)
 
 try:
-    from models.registry import REGISTRY, ModelSpec
+    from models.registry import REGISTRY, ModelSpec, ModelId
 except ImportError:
     # Fallback if running from project root
-    from TraceGen.models.registry import REGISTRY, ModelSpec
+    from TraceGen.models.registry import REGISTRY, ModelSpec, ModelId
 
 # Output directory for FX traces
 OUTPUT_DIR = os.path.join(parent_dir, "mlperf_traces", "fx")
@@ -224,8 +224,30 @@ def main():
     success_count = 0
     total_count = 0
 
-    # Iterate over all models in registry
-    for model_id, spec in REGISTRY.items():
+    # List of models to trace. Uncomment the ones you want to run.
+    models_to_trace = [
+        # ModelId.RESNET50,
+        # ModelId.RETINANET,
+        # ModelId.BERT_LARGE_QA,
+        # ModelId.RNNT,
+        # ModelId.GPTJ_6B,
+        # ModelId.LLAMA_3P2_3B,
+        # ModelId.LLAMA3_FSDP_QLORA,
+        # ModelId.LLAMA3_1_8B_FSDP_QLORA,
+        # ModelId.MISTRAL_7B_FSDP_QLORA,
+        # ModelId.GEMMA2_9B_FSDP_QLORA,
+        # ModelId.QWEN2_5_7B_FSDP_QLORA,
+        # ModelId.DEEPSEEK_R1_DISTILL_QWEN_7B_FSDP_QLORA,
+    ]
+
+    # Iterate over selected models
+    for model_id in models_to_trace:
+        if model_id not in REGISTRY:
+            if rank == 0:
+                print(f"[WARNING] Model ID {model_id} not found in registry. Skipping.")
+            continue
+            
+        spec = REGISTRY[model_id]
         total_count += 1
         if trace_model(spec):
             success_count += 1
