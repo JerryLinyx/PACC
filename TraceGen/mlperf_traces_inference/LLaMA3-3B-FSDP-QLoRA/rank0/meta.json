@@ -1,0 +1,12 @@
+{
+  "model": "LLaMA3-3B-FSDP-QLoRA",
+  "steps": 5,
+  "notes": "3B QLoRA 4bit + FSDP FULL_SHARD",
+  "trace_dir": "./mlperf_traces/LLaMA3-3B-FSDP-QLoRA/rank0",
+  "power_log": "./mlperf_traces/LLaMA3-3B-FSDP-QLoRA/rank0/power_LLaMA3-3B-FSDP-QLoRA_rank0.csv",
+  "device": "Tesla V100S-PCIE-32GB",
+  "dtype": "fp16+FSDP(use_orig_params)+LoRA",
+  "iters": 5,
+  "rank": 0,
+  "world_size": 2
+}
