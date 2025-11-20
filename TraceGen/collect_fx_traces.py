@@ -105,6 +105,7 @@ def trace_model(spec: ModelSpec):
         print(f"\nProcessing Model: {spec.name}")
     
     try:
+        fsdp_model = None
         # Load model
         fsdp_model, input_fn = spec.loader()
         
@@ -118,9 +119,6 @@ def trace_model(spec: ModelSpec):
             
         # Handle PEFT/LoRA unwrapping if present
         if hasattr(base_model, "base_model") and hasattr(base_model.base_model, "model"):
-             # This is likely a PeftModel
-             # We might want to trace the base model or the PeftModel. 
-             # make_fx should handle PeftModel if we run forward.
              pass
 
         device = next(base_model.parameters()).device
@@ -146,8 +144,6 @@ def trace_model(spec: ModelSpec):
         traced_model = None
         
         # Strategy 1: Symbolic Trace (Fastest, but often fails on complex models)
-        # Only try this if it's not a complex LLM or if we know it works
-        # For simplicity, we skip symbolic_trace for LLMs usually, but let's try it.
         try:
             if rank == 0: print("  Attempting symbolic_trace...")
             traced_model = fx.symbolic_trace(base_model)
@@ -190,14 +186,16 @@ def trace_model(spec: ModelSpec):
                 # Retry with tracing_mode="symbolic"
                 if rank == 0: print("  Attempting make_fx (symbolic)...")
                 try:
-                    with ctx:
+                    # Re-create context manager as the previous one might be exhausted/closed
+                    ctx_retry = fsdp_model.summon_full_params(fsdp_model) if hasattr(fsdp_model, "summon_full_params") else nullcontext()
+                    with ctx_retry:
                         traced_model = make_fx(forward_wrapper, tracing_mode="symbolic")(*all_args)
                     if rank == 0: print("  [SUCCESS] make_fx (symbolic)")
                 except Exception as e_sym:
                     if rank == 0: 
                         print(f"  [FAILED] make_fx (symbolic): {str(e_sym)[:100]}")
-                        import traceback
-                        traceback.print_exc()
+                        # import traceback
+                        # traceback.print_exc()
 
         if traced_model is not None:
             output_path = os.path.join(OUTPUT_DIR, f"{spec.name}.json")
