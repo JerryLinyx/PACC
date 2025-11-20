@@ -161,28 +161,34 @@ def trace_model(spec: ModelSpec):
             try:
                 from torch.fx.experimental.proxy_tensor import make_fx
                 
-                # Wrapper to handle *args, **kwargs and return dict/tuple handling
-                def forward_wrapper(*args, **kwargs):
-                    return base_model(*args, **kwargs)
+                # Flatten args and kwargs for make_fx compatibility
+                # make_fx sometimes struggles with **kwargs in the top-level wrapper
+                flat_args = list(args)
+                kwarg_keys = list(batch.keys())
+                flat_kwargs = list(batch.values())
+                
+                all_args = flat_args + flat_kwargs
+                
+                def forward_wrapper(*all_args_input):
+                    # Reconstruct args and kwargs
+                    current_args = all_args_input[:len(flat_args)]
+                    current_kwargs_values = all_args_input[len(flat_args):]
+                    current_kwargs = dict(zip(kwarg_keys, current_kwargs_values))
+                    
+                    return base_model(*current_args, **current_kwargs)
                 
                 # We need full params for execution if FSDP sharded them
-                # Use summon_full_params if it's an FSDP module
                 ctx = fsdp_model.summon_full_params(fsdp_model) if hasattr(fsdp_model, "summon_full_params") else nullcontext()
                 
-                # For make_fx, we need to run on one rank or all ranks? 
-                # make_fx runs the code. If we are in FSDP, we need to be careful.
-                # summon_full_params gathers params.
-                
                 with ctx:
-                    # We only need to trace on rank 0 effectively, but FSDP needs all ranks to summon params.
-                    # make_fx will record operations.
-                    traced_model = make_fx(forward_wrapper)(*args, **batch)
+                    traced_model = make_fx(forward_wrapper)(*all_args)
                 
                 if rank == 0: print("  [SUCCESS] make_fx")
             except Exception as e:
-                if rank == 0: print(f"  [FAILED] make_fx: {str(e)[:100]}")
-                # import traceback
-                # traceback.print_exc()
+                if rank == 0: 
+                    print(f"  [FAILED] make_fx: {str(e)[:100]}")
+                    import traceback
+                    traceback.print_exc()
 
         if traced_model is not None:
             output_path = os.path.join(OUTPUT_DIR, f"{spec.name}.json")
