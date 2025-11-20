@@ -185,10 +185,19 @@ def trace_model(spec: ModelSpec):
                 
                 if rank == 0: print("  [SUCCESS] make_fx")
             except Exception as e:
-                if rank == 0: 
-                    print(f"  [FAILED] make_fx: {str(e)[:100]}")
-                    import traceback
-                    traceback.print_exc()
+                if rank == 0: print(f"  [FAILED] make_fx (real): {str(e)[:100]}")
+                
+                # Retry with tracing_mode="symbolic"
+                if rank == 0: print("  Attempting make_fx (symbolic)...")
+                try:
+                    with ctx:
+                        traced_model = make_fx(forward_wrapper, tracing_mode="symbolic")(*all_args)
+                    if rank == 0: print("  [SUCCESS] make_fx (symbolic)")
+                except Exception as e_sym:
+                    if rank == 0: 
+                        print(f"  [FAILED] make_fx (symbolic): {str(e_sym)[:100]}")
+                        import traceback
+                        traceback.print_exc()
 
         if traced_model is not None:
             output_path = os.path.join(OUTPUT_DIR, f"{spec.name}.json")
