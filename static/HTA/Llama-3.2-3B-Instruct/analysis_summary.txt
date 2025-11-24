@@ -1,0 +1,32 @@
+HTA Analysis Report - Llama-3.2-3B-Instruct
+================================================================================
+
+1. Temporal Breakdown Summary
+--------------------------------------------------------------------------------
+   rank  idle_time(us)  compute_time(us)  non_compute_time(us)  kernel_time(us)  idle_time_pctg  compute_time_pctg  non_compute_time_pctg
+0     0       637385.0          986386.0              480402.0        2104173.0           30.29              46.88                  22.83
+1     1       590686.0          958510.0              512352.0        2061548.0           28.65              46.49                  24.85
+
+2. Kernel Type Summary
+--------------------------------------------------------------------------------
+                             kernel_type      sum  percentage
+0  COMPUTATION overlapping COMMUNICATION  1454889        49.5
+1                          COMMUNICATION   978336        33.3
+2                            COMPUTATION   490007        16.7
+3       COMMUNICATION overlapping MEMORY    13100         0.4
+4                                 MEMORY     1263         0.0
+
+3. Top Kernels Summary
+--------------------------------------------------------------------------------
+                                                                                                                                                                                           name  sum (us)  max (us)  min (us)       stddev      mean (us)    kernel_type  rank
+0                                                                                                                             ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>)  767156.0   40095.0   10264.0  4040.021530   13458.877193  COMMUNICATION     0
+1                                                                                                                             ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>)  847770.0   65893.0    9721.0  7364.318092   14873.157895  COMMUNICATION     1
+2                                                                                                                 ncclDevKernel_ReduceScatter_Sum_f16_RING_LL(ncclDevKernelArgsStorage<4096ul>)  434915.0   18220.0   13345.0  1249.328295   15532.678571  COMMUNICATION     0
+3                                                                                                                 ncclDevKernel_ReduceScatter_Sum_f16_RING_LL(ncclDevKernelArgsStorage<4096ul>)  396525.0   15247.0   11880.0   715.349505   14161.607143  COMMUNICATION     1
+4  fmha_cutlassB_f16_aligned_128x64_k128_seqaligned_sm70(PyTorchMemEffAttention::AttentionBackwardKernel<cutlass::arch::Sm70, cutlass::half_t, true, false, false, 128, 64, 128, true>::Params)   61681.0   61681.0   61681.0     0.000000   61681.000000    COMPUTATION     0
+5  fmha_cutlassB_f16_aligned_128x64_k128_seqaligned_sm70(PyTorchMemEffAttention::AttentionBackwardKernel<cutlass::arch::Sm70, cutlass::half_t, true, false, false, 128, 64, 128, true>::Params)   60393.0   60393.0   60393.0     0.000000   60393.000000    COMPUTATION     1
+6                                                                                                                                                                                        others  345084.0   32336.0       1.0  6508.727192    4860.338028    COMPUTATION     0
+7                                                                                                                                                                                        others  337922.0   31088.0       0.0  6259.595820    4759.464789    COMPUTATION     1
+8                                       void cutlass::Kernel2<cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_nn_align8>(cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_nn_align8::Params)  204865.0  204865.0  204865.0     0.000000  204865.000000    COMPUTATION     0
+9                                       void cutlass::Kernel2<cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_nn_align8>(cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_nn_align8::Params)  199556.0  199556.0  199556.0     0.000000  199556.000000    COMPUTATION     1
+

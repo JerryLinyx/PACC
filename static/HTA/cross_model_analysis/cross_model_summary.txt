@@ -1,0 +1,30 @@
+================================================================================
+CROSS-MODEL HTA ANALYSIS SUMMARY
+================================================================================
+
+TEMPORAL BREAKDOWN INSIGHTS
+--------------------------------------------------------------------------------
+🏆 Most Compute-Efficient: LLaMA-3.2 (46.69%)
+⚡ Least Idle Time: Mistral (14.23%)
+⏸️  Most Idle Time: RNN-T (98.67%)
+
+Model Rankings by Compute Efficiency:
+  1. LLaMA-3.2: 46.69%
+  2. Gemma: 17.39%
+  3. Mistral: 16.26%
+  4. Qwen: 15.52%
+  5. LLaMA-3.1: 15.06%
+  6. DeepSeek: 13.88%
+  7. BERT: 11.73%
+  8. ResNet50: 4.45%
+  9. RetinaNet: 4.31%
+  10. RNN-T: 0.79%
+
+KERNEL ANALYSIS INSIGHTS
+--------------------------------------------------------------------------------
+📊 Model with Most Kernels: DeepSeek (24 kernels)
+📊 Model with Fewest Kernels: ResNet50 (20 kernels)
+
+⏱️  Longest Avg Kernel Duration: LLaMA-3.2 (55440 us)
+⏱️  Shortest Avg Kernel Duration: RNN-T (685 us)
+

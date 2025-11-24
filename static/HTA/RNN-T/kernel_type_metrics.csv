@@ -1,0 +1,4 @@
+,kernel_type,sum,percentage
+0,COMPUTATION,10629,59.1
+1,COMMUNICATION,7112,39.6
+2,MEMORY,235,1.3

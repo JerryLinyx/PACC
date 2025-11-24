@@ -1,0 +1,30 @@
+HTA Analysis Report - BERT-Large-QA
+================================================================================
+
+1. Temporal Breakdown Summary
+--------------------------------------------------------------------------------
+   rank  idle_time(us)  compute_time(us)  non_compute_time(us)  kernel_time(us)  idle_time_pctg  compute_time_pctg  non_compute_time_pctg
+0     0       947834.0          159127.0              205184.0        1312145.0           72.24              12.13                  15.64
+1     1      1050185.0          162088.0              217675.0        1429948.0           73.44              11.34                  15.22
+
+2. Kernel Type Summary
+--------------------------------------------------------------------------------
+     kernel_type     sum  percentage
+0  COMMUNICATION  423201        56.8
+1    COMPUTATION  321215        43.1
+2         MEMORY      28         0.0
+
+3. Top Kernels Summary
+--------------------------------------------------------------------------------
+                                                                                                                                                                                    name  sum (us)  max (us)  min (us)       stddev      mean (us)    kernel_type  rank
+0                                                                                                                      ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>)  125992.0  125992.0  125992.0     0.000000  125992.000000  COMMUNICATION     0
+1                                                                                                                      ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>)  126047.0  126047.0  126047.0     0.000000  126047.000000  COMMUNICATION     1
+2                                                                                                          ncclDevKernel_ReduceScatter_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>)   79351.0   79351.0   79351.0     0.000000   79351.000000  COMMUNICATION     0
+3                                                                                                          ncclDevKernel_ReduceScatter_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>)   91811.0   91811.0   91811.0     0.000000   91811.000000  COMMUNICATION     1
+4  fmha_cutlassB_f16_aligned_64x64_k64_dropout_sm70(PyTorchMemEffAttention::AttentionBackwardKernel<cutlass::arch::Sm70, cutlass::half_t, true, true, false, 64, 64, 64, false>::Params)   21844.0   21844.0   21844.0     0.000000   21844.000000    COMPUTATION     0
+5  fmha_cutlassB_f16_aligned_64x64_k64_dropout_sm70(PyTorchMemEffAttention::AttentionBackwardKernel<cutlass::arch::Sm70, cutlass::half_t, true, true, false, 64, 64, 64, false>::Params)   22116.0   22116.0   22116.0     0.000000   22116.000000    COMPUTATION     1
+6                                                                                                                                                                                 others   72754.0    9559.0       1.0  2183.091635    1581.608696    COMPUTATION     0
+7                                                                                                                                                                                 others   74922.0    9572.0       2.0  2217.345725    1628.739130    COMPUTATION     1
+8                                                                                                                                           volta_fp16_s884gemm_fp16_128x128_ldg8_f2f_nn    9876.0    9876.0    9876.0     0.000000    9876.000000    COMPUTATION     0
+9                                                                                                                                           volta_fp16_s884gemm_fp16_128x128_ldg8_f2f_nn   10017.0   10017.0   10017.0     0.000000   10017.000000    COMPUTATION     1
+

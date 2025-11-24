@@ -1,0 +1,21 @@
+,name,sum (us),max (us),min (us),stddev,mean (us),kernel_type,rank
+0,ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>),6298.0,6298.0,6298.0,0.0,6298.0,COMMUNICATION,0
+1,ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>),6407.0,6407.0,6407.0,0.0,6407.0,COMMUNICATION,1
+2,ncclDevKernel_ReduceScatter_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>),7075.0,7075.0,7075.0,0.0,7075.0,COMMUNICATION,0
+3,ncclDevKernel_ReduceScatter_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>),28331.0,28331.0,28331.0,0.0,28331.0,COMMUNICATION,1
+4,_5x_cudnn_volta_fp16_s884cudnn_fp16_256x64_ldg8_relu_f2f_exp_small_nhwc2nchw_tn_v1,2198.0,2198.0,2198.0,0.0,2198.0,COMPUTATION,0
+5,_5x_cudnn_volta_fp16_s884cudnn_fp16_256x64_ldg8_relu_f2f_exp_small_nhwc2nchw_tn_v1,2208.0,2208.0,2208.0,0.0,2208.0,COMPUTATION,1
+6,others,30708.0,1909.0,1.0,474.179326696196,420.6575342465753,COMPUTATION,0
+7,others,30483.0,1910.0,1.0,474.70195087163853,417.5753424657534,COMPUTATION,1
+8,"void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",2123.0,2123.0,2123.0,0.0,2123.0,COMPUTATION,0
+9,"void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)",2120.0,2120.0,2120.0,0.0,2120.0,COMPUTATION,1
+10,"void cudnn::bn_bw_1C11_kernel_new<__half, float, float2, 128, true, 1>(float, float, float, float, cudnnTensorStruct, __half const*, cudnnTensorStruct, __half const*, cudnnTensorStruct, __half*, float const*, float*, float*, float const*, float const*, float)",3966.0,3966.0,3966.0,0.0,3966.0,COMPUTATION,0
+11,"void cudnn::bn_bw_1C11_kernel_new<__half, float, float2, 128, true, 1>(float, float, float, float, cudnnTensorStruct, __half const*, cudnnTensorStruct, __half const*, cudnnTensorStruct, __half*, float const*, float*, float*, float const*, float const*, float)",3969.0,3969.0,3969.0,0.0,3969.0,COMPUTATION,1
+12,"void cudnn::bn_fw_tr_1C11_kernel_NCHW<__half, float, int, 128, true, 1, true>(cudnnTensorStruct, __half const*, cudnnTensorStruct, __half*, float const*, float const*, float, float, float*, float*, float*, float*, float, float)",2679.0,2679.0,2679.0,0.0,2679.0,COMPUTATION,0
+13,"void cudnn::bn_fw_tr_1C11_kernel_NCHW<__half, float, int, 128, true, 1, true>(cudnnTensorStruct, __half const*, cudnnTensorStruct, __half*, float const*, float const*, float, float, float*, float*, float*, float*, float, float)",2669.0,2669.0,2669.0,0.0,2669.0,COMPUTATION,1
+14,"void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)",3408.0,3408.0,3408.0,0.0,3408.0,COMPUTATION,0
+15,"void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)",3404.0,3404.0,3404.0,0.0,3404.0,COMPUTATION,1
+16,Memcpy HtoD (Pageable -> Device),1685.0,1687.0,-1.0,450.9114883540565,120.35714285714286,MEMORY,0
+17,Memcpy HtoD (Pageable -> Device),1674.0,1672.0,-1.0,446.8205136613262,119.57142857142857,MEMORY,1
+18,Memset (Device),156.0,13.0,-1.0,3.9783921930968713,2.5161290322580645,MEMORY,0
+19,Memset (Device),163.0,13.0,-1.0,3.918153926999763,2.629032258064516,MEMORY,1

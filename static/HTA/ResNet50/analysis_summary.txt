@@ -1,0 +1,30 @@
+HTA Analysis Report - ResNet50
+================================================================================
+
+1. Temporal Breakdown Summary
+--------------------------------------------------------------------------------
+   rank  idle_time(us)  compute_time(us)  non_compute_time(us)  kernel_time(us)  idle_time_pctg  compute_time_pctg  non_compute_time_pctg
+0     0      1011078.0           45082.0               15217.0        1071377.0           94.37               4.21                   1.42
+1     1       874378.0           44853.0               36560.0         955791.0           91.48               4.69                   3.83
+
+2. Kernel Type Summary
+--------------------------------------------------------------------------------
+     kernel_type    sum  percentage
+0    COMPUTATION  89935        63.4
+1  COMMUNICATION  48111        33.9
+2         MEMORY   3696         2.6
+
+3. Top Kernels Summary
+--------------------------------------------------------------------------------
+                                                                                                                                                                                      name  sum (us)  max (us)  min (us)      stddev     mean (us)    kernel_type  rank
+0                                                                                                                        ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>)    6298.0    6298.0    6298.0    0.000000   6298.000000  COMMUNICATION     0
+1                                                                                                                        ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>)    6407.0    6407.0    6407.0    0.000000   6407.000000  COMMUNICATION     1
+2                                                                                                            ncclDevKernel_ReduceScatter_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>)    7075.0    7075.0    7075.0    0.000000   7075.000000  COMMUNICATION     0
+3                                                                                                            ncclDevKernel_ReduceScatter_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>)   28331.0   28331.0   28331.0    0.000000  28331.000000  COMMUNICATION     1
+4                                                                                                       _5x_cudnn_volta_fp16_s884cudnn_fp16_256x64_ldg8_relu_f2f_exp_small_nhwc2nchw_tn_v1    2198.0    2198.0    2198.0    0.000000   2198.000000    COMPUTATION     0
+5                                                                                                       _5x_cudnn_volta_fp16_s884cudnn_fp16_256x64_ldg8_relu_f2f_exp_small_nhwc2nchw_tn_v1    2208.0    2208.0    2208.0    0.000000   2208.000000    COMPUTATION     1
+6                                                                                                                                                                                   others   30708.0    1909.0       1.0  474.179327    420.657534    COMPUTATION     0
+7                                                                                                                                                                                   others   30483.0    1910.0       1.0  474.701951    417.575342    COMPUTATION     1
+8  void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)    2123.0    2123.0    2123.0    0.000000   2123.000000    COMPUTATION     0
+9  void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c10::Half>, std::array<char*, 3ul>)    2120.0    2120.0    2120.0    0.000000   2120.000000    COMPUTATION     1
+

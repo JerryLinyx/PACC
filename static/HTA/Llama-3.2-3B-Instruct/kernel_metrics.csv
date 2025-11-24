@@ -1,0 +1,25 @@
+,name,sum (us),max (us),min (us),stddev,mean (us),kernel_type,rank
+0,ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>),767156.0,40095.0,10264.0,4040.02153048619,13458.877192982456,COMMUNICATION,0
+1,ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>),847770.0,65893.0,9721.0,7364.318091769725,14873.157894736842,COMMUNICATION,1
+2,ncclDevKernel_ReduceScatter_Sum_f16_RING_LL(ncclDevKernelArgsStorage<4096ul>),434915.0,18220.0,13345.0,1249.328295186433,15532.67857142857,COMMUNICATION,0
+3,ncclDevKernel_ReduceScatter_Sum_f16_RING_LL(ncclDevKernelArgsStorage<4096ul>),396525.0,15247.0,11880.0,715.3495048024874,14161.607142857143,COMMUNICATION,1
+4,"fmha_cutlassB_f16_aligned_128x64_k128_seqaligned_sm70(PyTorchMemEffAttention::AttentionBackwardKernel<cutlass::arch::Sm70, cutlass::half_t, true, false, false, 128, 64, 128, true>::Params)",61681.0,61681.0,61681.0,0.0,61681.0,COMPUTATION,0
+5,"fmha_cutlassB_f16_aligned_128x64_k128_seqaligned_sm70(PyTorchMemEffAttention::AttentionBackwardKernel<cutlass::arch::Sm70, cutlass::half_t, true, false, false, 128, 64, 128, true>::Params)",60393.0,60393.0,60393.0,0.0,60393.0,COMPUTATION,1
+6,others,345084.0,32336.0,1.0,6508.727191666062,4860.338028169014,COMPUTATION,0
+7,others,337922.0,31088.0,0.0,6259.595819519214,4759.4647887323945,COMPUTATION,1
+8,void cutlass::Kernel2<cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_nn_align8>(cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_nn_align8::Params),204865.0,204865.0,204865.0,0.0,204865.0,COMPUTATION,0
+9,void cutlass::Kernel2<cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_nn_align8>(cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_nn_align8::Params),199556.0,199556.0,199556.0,0.0,199556.0,COMPUTATION,1
+10,void cutlass::Kernel2<cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_tn_align8>(cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_tn_align8::Params),147088.0,147088.0,147088.0,0.0,147088.0,COMPUTATION,0
+11,void cutlass::Kernel2<cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_tn_align8>(cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_tn_align8::Params),146804.0,146804.0,146804.0,0.0,146804.0,COMPUTATION,1
+12,volta_fp16_s884gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt,185823.0,185823.0,185823.0,0.0,185823.0,COMPUTATION,0
+13,volta_fp16_s884gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt,172399.0,172399.0,172399.0,0.0,172399.0,COMPUTATION,1
+14,volta_fp16_s884gemm_fp16_128x128_ldg8_f2f_stages_32x1_tn,42359.0,42359.0,42359.0,0.0,42359.0,COMPUTATION,0
+15,volta_fp16_s884gemm_fp16_128x128_ldg8_f2f_stages_32x1_tn,41804.0,41804.0,41804.0,0.0,41804.0,COMPUTATION,1
+16,Memcpy DtoD (Device -> Device),3755.0,134.0,53.0,22.38621299969096,67.05357142857143,MEMORY,0
+17,Memcpy DtoD (Device -> Device),3462.0,123.0,53.0,11.357187780683837,61.82142857142857,MEMORY,1
+18,Memcpy DtoH (Device -> Pinned),2.0,2.0,2.0,0.0,2.0,MEMORY,0
+19,Memcpy DtoH (Device -> Pinned),2.0,2.0,2.0,0.0,2.0,MEMORY,1
+20,Memcpy HtoD (Pageable -> Device),5.0,2.0,1.0,0.5773502691896257,1.6666666666666667,MEMORY,0
+21,Memcpy HtoD (Pageable -> Device),6.0,2.0,2.0,0.0,2.0,MEMORY,1
+22,Memset (Device),2913.0,69.0,-1.0,12.813985491750199,6.919239904988124,MEMORY,0
+23,Memset (Device),4164.0,59.0,-1.0,12.68904419378179,9.890736342042755,MEMORY,1

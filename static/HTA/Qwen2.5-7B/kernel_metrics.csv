@@ -1,0 +1,25 @@
+,name,sum (us),max (us),min (us),stddev,mean (us),kernel_type,rank
+0,ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>),1656204.0,139822.0,22389.0,15021.78786645875,29056.21052631579,COMMUNICATION,0
+1,ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>),1634451.0,109607.0,22436.0,11071.56523801169,28674.57894736842,COMMUNICATION,1
+2,ncclDevKernel_ReduceScatter_Sum_f16_RING_LL(ncclDevKernelArgsStorage<4096ul>),805933.0,30902.0,23431.0,1668.9206326372528,28783.321428571428,COMMUNICATION,0
+3,ncclDevKernel_ReduceScatter_Sum_f16_RING_LL(ncclDevKernelArgsStorage<4096ul>),806241.0,30830.0,23522.0,1663.1315854841196,28794.321428571428,COMMUNICATION,1
+4,others,217993.0,26103.0,1.0,3878.068257533652,2906.5733333333333,COMPUTATION,0
+5,others,214847.0,26094.0,1.0,3850.4659345062123,2864.6266666666666,COMPUTATION,1
+6,"void at::native::(anonymous namespace)::CatArrayBatchedCopy_alignedK_contig<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 1, 128, 1, 8>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 128, 1>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",45332.0,45332.0,45332.0,0.0,45332.0,COMPUTATION,0
+7,"void at::native::(anonymous namespace)::CatArrayBatchedCopy_alignedK_contig<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 1, 128, 1, 8>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::(anonymous namespace)::CatArrInputTensorMetadata<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 128, 1>, at::native::(anonymous namespace)::TensorSizeStride<unsigned int, 4u>, int, unsigned int)",45259.0,45259.0,45259.0,0.0,45259.0,COMPUTATION,1
+8,void cutlass::Kernel2<cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_nn_align8>(cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_nn_align8::Params),34389.0,34389.0,34389.0,0.0,34389.0,COMPUTATION,0
+9,void cutlass::Kernel2<cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_nn_align8>(cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_nn_align8::Params),36637.0,36637.0,36637.0,0.0,36637.0,COMPUTATION,1
+10,void cutlass::Kernel2<cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_tn_align8>(cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_tn_align8::Params),73208.0,73208.0,73208.0,0.0,73208.0,COMPUTATION,0
+11,void cutlass::Kernel2<cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_tn_align8>(cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_tn_align8::Params),74039.0,74039.0,74039.0,0.0,74039.0,COMPUTATION,1
+12,void cutlass::Kernel2<cutlass_70_tensorop_f16_s884gemm_relu_f16_256x128_nn_align8>(cutlass_70_tensorop_f16_s884gemm_relu_f16_256x128_nn_align8::Params),42167.0,42167.0,42167.0,0.0,42167.0,COMPUTATION,0
+13,void cutlass::Kernel2<cutlass_70_tensorop_f16_s884gemm_relu_f16_256x128_nn_align8>(cutlass_70_tensorop_f16_s884gemm_relu_f16_256x128_nn_align8::Params),42505.0,42505.0,42505.0,0.0,42505.0,COMPUTATION,1
+14,volta_fp16_s884gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt,66197.0,66197.0,66197.0,0.0,66197.0,COMPUTATION,0
+15,volta_fp16_s884gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt,67492.0,67492.0,67492.0,0.0,67492.0,COMPUTATION,1
+16,Memcpy DtoD (Device -> Device),2016.0,121.0,1.0,35.70645778874669,35.36842105263158,MEMORY,0
+17,Memcpy DtoD (Device -> Device),1375.0,121.0,1.0,27.001369128936645,24.12280701754386,MEMORY,1
+18,Memcpy DtoH (Device -> Pinned),1.0,1.0,1.0,0.0,1.0,MEMORY,0
+19,Memcpy DtoH (Device -> Pinned),2.0,2.0,2.0,0.0,2.0,MEMORY,1
+20,Memcpy HtoD (Pageable -> Device),0.0,0.0,0.0,0.0,0.0,MEMORY,0
+21,Memcpy HtoD (Pageable -> Device),-1.0,0.0,-1.0,0.5773502691896258,-0.3333333333333333,MEMORY,1
+22,Memset (Device),1451.0,43.0,-1.0,10.400570353078024,7.365482233502538,MEMORY,0
+23,Memset (Device),1651.0,51.0,-1.0,11.653248364793804,8.380710659898478,MEMORY,1

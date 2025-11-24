@@ -1,0 +1,25 @@
+,name,sum (us),max (us),min (us),stddev,mean (us),kernel_type,rank
+0,ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>),9051.0,9051.0,9051.0,0.0,9051.0,COMMUNICATION,0
+1,ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>),9146.0,9146.0,9146.0,0.0,9146.0,COMMUNICATION,1
+2,ncclDevKernel_ReduceScatter_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>),9366.0,9366.0,9366.0,0.0,9366.0,COMMUNICATION,0
+3,ncclDevKernel_ReduceScatter_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>),116988.0,116988.0,116988.0,0.0,116988.0,COMMUNICATION,1
+4,_5x_cudnn_volta_fp16_s884cudnn_fp16_128x128_ldg8_dgrad_f2f_exp_small_nhwc2nchw_tt_v1,4970.0,4970.0,4970.0,0.0,4970.0,COMPUTATION,0
+5,_5x_cudnn_volta_fp16_s884cudnn_fp16_128x128_ldg8_dgrad_f2f_exp_small_nhwc2nchw_tt_v1,4975.0,4975.0,4975.0,0.0,4975.0,COMPUTATION,1
+6,_5x_cudnn_volta_fp16_s884cudnn_fp16_256x64_ldg8_relu_f2f_exp_small_nhwc2nchw_tn_v1,5050.0,5050.0,5050.0,0.0,5050.0,COMPUTATION,0
+7,_5x_cudnn_volta_fp16_s884cudnn_fp16_256x64_ldg8_relu_f2f_exp_small_nhwc2nchw_tn_v1,5054.0,5054.0,5054.0,0.0,5054.0,COMPUTATION,1
+8,_5x_cudnn_volta_s884cudnn_fp16_256x128_ldg8_wgrad_idx_exp_interior_nhwc_nt_v1,3759.0,3759.0,3759.0,0.0,3759.0,COMPUTATION,0
+9,_5x_cudnn_volta_s884cudnn_fp16_256x128_ldg8_wgrad_idx_exp_interior_nhwc_nt_v1,3760.0,3760.0,3760.0,0.0,3760.0,COMPUTATION,1
+10,others,57375.0,2958.0,1.0,509.5321327002311,333.5755813953488,COMPUTATION,0
+11,others,57444.0,2952.0,2.0,508.7432394307863,333.9767441860465,COMPUTATION,1
+12,"void cudnn::bn_bw_1C11_kernel_new<__half, float, float2, 512, true, 1>(float, float, float, float, cudnnTensorStruct, __half const*, cudnnTensorStruct, __half const*, cudnnTensorStruct, __half*, float const*, float*, float*, float const*, float const*, float)",3664.0,3664.0,3664.0,0.0,3664.0,COMPUTATION,0
+13,"void cudnn::bn_bw_1C11_kernel_new<__half, float, float2, 512, true, 1>(float, float, float, float, cudnnTensorStruct, __half const*, cudnnTensorStruct, __half const*, cudnnTensorStruct, __half*, float const*, float*, float*, float const*, float const*, float)",3641.0,3641.0,3641.0,0.0,3641.0,COMPUTATION,1
+14,"void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)",7406.0,7406.0,7406.0,0.0,7406.0,COMPUTATION,0
+15,"void cudnn::engines_precompiled::nchwToNhwcKernel<__half, __half, float, false, true, (cudnnKernelDataType_t)0>(cudnn::engines_precompiled::nchw2nhwc_params_t<float>, __half const*, __half*)",7382.0,7382.0,7382.0,0.0,7382.0,COMPUTATION,1
+16,Memcpy DtoD (Device -> Device),235.0,97.0,2.0,44.98629420908847,39.166666666666664,MEMORY,0
+17,Memcpy DtoD (Device -> Device),237.0,98.0,2.0,45.49615368358077,39.5,MEMORY,1
+18,Memcpy DtoH (Device -> Pinned),27.0,2.0,0.0,0.653799487273455,0.7105263157894737,MEMORY,0
+19,Memcpy DtoH (Device -> Pinned),32.0,3.0,0.0,0.6788828577642428,0.8421052631578947,MEMORY,1
+20,Memcpy HtoD (Pageable -> Device),921.0,486.0,-1.0,101.7890214023535,22.463414634146343,MEMORY,0
+21,Memcpy HtoD (Pageable -> Device),845.0,452.0,-1.0,93.23408122805216,20.609756097560975,MEMORY,1
+22,Memset (Device),432.0,37.0,-1.0,5.109560836343816,2.1492537313432836,MEMORY,0
+23,Memset (Device),430.0,38.0,-1.0,5.19620029564275,2.1393034825870645,MEMORY,1

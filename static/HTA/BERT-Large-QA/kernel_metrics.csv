@@ -1,0 +1,23 @@
+,name,sum (us),max (us),min (us),stddev,mean (us),kernel_type,rank
+0,ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>),125992.0,125992.0,125992.0,0.0,125992.0,COMMUNICATION,0
+1,ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>),126047.0,126047.0,126047.0,0.0,126047.0,COMMUNICATION,1
+2,ncclDevKernel_ReduceScatter_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>),79351.0,79351.0,79351.0,0.0,79351.0,COMMUNICATION,0
+3,ncclDevKernel_ReduceScatter_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>),91811.0,91811.0,91811.0,0.0,91811.0,COMMUNICATION,1
+4,"fmha_cutlassB_f16_aligned_64x64_k64_dropout_sm70(PyTorchMemEffAttention::AttentionBackwardKernel<cutlass::arch::Sm70, cutlass::half_t, true, true, false, 64, 64, 64, false>::Params)",21844.0,21844.0,21844.0,0.0,21844.0,COMPUTATION,0
+5,"fmha_cutlassB_f16_aligned_64x64_k64_dropout_sm70(PyTorchMemEffAttention::AttentionBackwardKernel<cutlass::arch::Sm70, cutlass::half_t, true, true, false, 64, 64, 64, false>::Params)",22116.0,22116.0,22116.0,0.0,22116.0,COMPUTATION,1
+6,others,72754.0,9559.0,1.0,2183.0916352555396,1581.608695652174,COMPUTATION,0
+7,others,74922.0,9572.0,2.0,2217.3457249080748,1628.7391304347825,COMPUTATION,1
+8,volta_fp16_s884gemm_fp16_128x128_ldg8_f2f_nn,9876.0,9876.0,9876.0,0.0,9876.0,COMPUTATION,0
+9,volta_fp16_s884gemm_fp16_128x128_ldg8_f2f_nn,10017.0,10017.0,10017.0,0.0,10017.0,COMPUTATION,1
+10,volta_fp16_s884gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt,23309.0,23309.0,23309.0,0.0,23309.0,COMPUTATION,0
+11,volta_fp16_s884gemm_fp16_128x128_ldg8_f2f_stages_32x1_nt,23550.0,23550.0,23550.0,0.0,23550.0,COMPUTATION,1
+12,volta_fp16_s884gemm_fp16_256x128_ldg8_f2f_nn,15235.0,15235.0,15235.0,0.0,15235.0,COMPUTATION,0
+13,volta_fp16_s884gemm_fp16_256x128_ldg8_f2f_nn,15377.0,15377.0,15377.0,0.0,15377.0,COMPUTATION,1
+14,volta_fp16_s884gemm_fp16_256x128_ldg8_relu_f2f_tn,16109.0,16109.0,16109.0,0.0,16109.0,COMPUTATION,0
+15,volta_fp16_s884gemm_fp16_256x128_ldg8_relu_f2f_tn,16106.0,16106.0,16106.0,0.0,16106.0,COMPUTATION,1
+16,Memcpy DtoH (Device -> Pinned),2.0,2.0,2.0,0.0,2.0,MEMORY,0
+17,Memcpy DtoH (Device -> Pinned),1.0,1.0,1.0,0.0,1.0,MEMORY,1
+18,Memcpy HtoD (Pageable -> Device),3.0,3.0,-1.0,1.2862393885688161,0.17647058823529413,MEMORY,0
+19,Memcpy HtoD (Pageable -> Device),6.0,3.0,-1.0,1.1694644324747672,0.35294117647058826,MEMORY,1
+20,Memset (Device),-113.0,3.0,-1.0,0.47722514529748294,-0.25681818181818183,MEMORY,0
+21,Memset (Device),-114.0,1.0,-1.0,0.4489005459396966,-0.2590909090909091,MEMORY,1

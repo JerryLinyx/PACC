@@ -1,0 +1,23 @@
+,name,sum (us),max (us),min (us),stddev,mean (us),kernel_type,rank
+0,ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>),1382.0,1382.0,1382.0,0.0,1382.0,COMMUNICATION,0
+1,ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>),1453.0,1453.0,1453.0,0.0,1453.0,COMMUNICATION,1
+2,ncclDevKernel_ReduceScatter_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>),947.0,947.0,947.0,0.0,947.0,COMMUNICATION,0
+3,ncclDevKernel_ReduceScatter_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>),3330.0,3330.0,3330.0,0.0,3330.0,COMMUNICATION,1
+4,others,1435.0,189.0,1.0,36.839080962733874,34.166666666666664,COMPUTATION,0
+5,others,1469.0,192.0,1.0,37.82274970027513,34.976190476190474,COMPUTATION,1
+6,"void LSTM_elementWise_bp1<__half, __half, float>(int, int, __half*, __half*, __half*, __half*, __half*, __half*, __half*, __half*, __half*, int, int, cudnnRNNClipMode_t, cudnnNanPropagation_t, float, float)",471.0,471.0,471.0,0.0,471.0,COMPUTATION,0
+7,"void LSTM_elementWise_bp1<__half, __half, float>(int, int, __half*, __half*, __half*, __half*, __half*, __half*, __half*, __half*, __half*, int, int, cudnnRNNClipMode_t, cudnnNanPropagation_t, float, float)",467.0,467.0,467.0,0.0,467.0,COMPUTATION,1
+8,"void cublasLt::splitKreduce_kernel<32, 16, int, __half, __half, float, __half, false, __half, __half, __half, true, false, false>(cublasLt::cublasSplitKParams<float>, __half const*, __half const*, __half*, __half*, float const*, float const*, __half const*, __half const*, __half*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",459.0,459.0,459.0,0.0,459.0,COMPUTATION,0
+9,"void cublasLt::splitKreduce_kernel<32, 16, int, __half, __half, float, __half, false, __half, __half, __half, true, false, false>(cublasLt::cublasSplitKParams<float>, __half const*, __half const*, __half*, __half*, float const*, float const*, __half const*, __half const*, __half*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",470.0,470.0,470.0,0.0,470.0,COMPUTATION,1
+10,void cutlass::Kernel2<cutlass_70_wmma_tensorop_f16_s161616gemm_f16_16x16_64x2_tn_align8>(cutlass_70_wmma_tensorop_f16_s161616gemm_f16_16x16_64x2_tn_align8::Params),1167.0,1167.0,1167.0,0.0,1167.0,COMPUTATION,0
+11,void cutlass::Kernel2<cutlass_70_wmma_tensorop_f16_s161616gemm_f16_16x16_64x2_tn_align8>(cutlass_70_wmma_tensorop_f16_s161616gemm_f16_16x16_64x2_tn_align8::Params),1148.0,1148.0,1148.0,0.0,1148.0,COMPUTATION,1
+12,void cutlass::Kernel2<cutlass_70_wmma_tensorop_f16_s161616gemm_f16_32x32_64x2_nn_align8>(cutlass_70_wmma_tensorop_f16_s161616gemm_f16_32x32_64x2_nn_align8::Params),1188.0,1188.0,1188.0,0.0,1188.0,COMPUTATION,0
+13,void cutlass::Kernel2<cutlass_70_wmma_tensorop_f16_s161616gemm_f16_32x32_64x2_nn_align8>(cutlass_70_wmma_tensorop_f16_s161616gemm_f16_32x32_64x2_nn_align8::Params),1182.0,1182.0,1182.0,0.0,1182.0,COMPUTATION,1
+14,"void elemWiseRNNcell<__half, __half, float, (cudnnRNNMode_t)2, (cudnnRNNBiasMode_t)2>(int, int, int, int, int, bool, __half const*, __half const*, __half const*, __half const*, __half const*, __half const*, __half const*, __half*, __half*, __half*, __half*, __half*, cudnnRNNClipMode_t, cudnnNanPropagation_t, float, float)",656.0,656.0,656.0,0.0,656.0,COMPUTATION,0
+15,"void elemWiseRNNcell<__half, __half, float, (cudnnRNNMode_t)2, (cudnnRNNBiasMode_t)2>(int, int, int, int, int, bool, __half const*, __half const*, __half const*, __half const*, __half const*, __half const*, __half const*, __half*, __half*, __half*, __half*, __half*, cudnnRNNClipMode_t, cudnnNanPropagation_t, float, float)",667.0,667.0,667.0,0.0,667.0,COMPUTATION,1
+16,Memcpy DtoD (Device -> Device),48.0,6.0,0.0,2.062190965683675,2.4,MEMORY,0
+17,Memcpy DtoD (Device -> Device),50.0,7.0,0.0,2.23606797749979,2.5,MEMORY,1
+18,Memcpy HtoD (Pageable -> Device),61.0,60.0,-1.0,16.026934746314947,4.357142857142857,MEMORY,0
+19,Memcpy HtoD (Pageable -> Device),60.0,61.0,-1.0,16.344505411386947,4.285714285714286,MEMORY,1
+20,Memset (Device),5.0,2.0,0.0,0.7929614610987591,0.4166666666666667,MEMORY,0
+21,Memset (Device),5.0,2.0,-1.0,0.996204919895622,0.4166666666666667,MEMORY,1
