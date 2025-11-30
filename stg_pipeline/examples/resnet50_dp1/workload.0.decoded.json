@@ -1,0 +1,7104 @@
+{
+  "metadata": {
+    "attr": [
+      {
+        "name": "schema",
+        "string_val": "symbolic_tensor_network"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "name": "x",
+      "type": "COMP_NODE",
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "x_in",
+              "19267584"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "x_out",
+              "19267584"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "4816896"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "19267584"
+        },
+        {
+          "name": "op_type",
+          "string_val": "placeholder"
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "conv1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "0"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "conv1_in",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "conv1_out",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "25690112"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "102760448"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "bn1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "1"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "bn1_in",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "bn1_out",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "25690112"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "102760448"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "relu",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "2"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "relu_in",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "relu_out",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "25690112"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "102760448"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "maxpool",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "3"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "maxpool_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "maxpool_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "layer1_0_conv1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "4"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_0_conv1_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_0_conv1_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "layer1_0_downsample_0",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "4"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_0_downsample_0_in",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_0_downsample_0_out",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "25690112"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "102760448"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "layer1_0_bn1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "5"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_0_bn1_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_0_bn1_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "layer1_0_downsample_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "13"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_0_downsample_1_in",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_0_downsample_1_out",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "25690112"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "102760448"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "layer1_0_relu",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "6"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_0_relu_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_0_relu_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "layer1_0_conv2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "7"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_0_conv2_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_0_conv2_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "layer1_0_bn2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "8"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_0_bn2_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_0_bn2_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "layer1_0_relu_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "9"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_0_relu_1_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_0_relu_1_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "layer1_0_conv3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "10"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_0_conv3_in",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_0_conv3_out",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "25690112"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "102760448"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "layer1_0_bn3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "11"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_0_bn3_in",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_0_bn3_out",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "25690112"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "102760448"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "add",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "12",
+        "14"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "add_in",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "add_out",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "25690112"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "102760448"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_function"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "layer1_0_relu_2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "15"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_0_relu_2_in",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_0_relu_2_out",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "25690112"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "102760448"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "layer1_1_conv1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "16"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_1_conv1_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_1_conv1_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "name": "layer1_1_bn1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "17"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_1_bn1_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_1_bn1_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "name": "layer1_1_relu",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "18"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_1_relu_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_1_relu_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "layer1_1_conv2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "19"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_1_conv2_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_1_conv2_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "layer1_1_bn2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "20"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_1_bn2_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_1_bn2_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "layer1_1_relu_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "21"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_1_relu_1_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_1_relu_1_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "name": "layer1_1_conv3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "22"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_1_conv3_in",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_1_conv3_out",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "25690112"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "102760448"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "name": "layer1_1_bn3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "23"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_1_bn3_in",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_1_bn3_out",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "25690112"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "102760448"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "name": "add_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "24",
+        "16"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "add_1_in",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "add_1_out",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "25690112"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "102760448"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_function"
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "name": "layer1_1_relu_2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "25"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_1_relu_2_in",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_1_relu_2_out",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "25690112"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "102760448"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "name": "layer1_2_conv1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "26"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_2_conv1_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_2_conv1_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "name": "layer1_2_bn1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "27"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_2_bn1_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_2_bn1_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "name": "layer1_2_relu",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "28"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_2_relu_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_2_relu_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "layer1_2_conv2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "29"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_2_conv2_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_2_conv2_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "name": "layer1_2_bn2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "30"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_2_bn2_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_2_bn2_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "name": "layer1_2_relu_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "31"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_2_relu_1_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_2_relu_1_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "name": "layer1_2_conv3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "32"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_2_conv3_in",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_2_conv3_out",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "25690112"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "102760448"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "name": "layer1_2_bn3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "33"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_2_bn3_in",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_2_bn3_out",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "25690112"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "102760448"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "name": "add_2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "34",
+        "26"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "add_2_in",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "add_2_out",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "25690112"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "102760448"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_function"
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "name": "layer1_2_relu_2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "35"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer1_2_relu_2_in",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer1_2_relu_2_out",
+              "102760448"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "25690112"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "102760448"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "37",
+      "name": "layer2_0_conv1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "36"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_0_conv1_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_0_conv1_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "name": "layer2_0_downsample_0",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "36"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_0_downsample_0_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_0_downsample_0_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "name": "layer2_0_bn1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "37"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_0_bn1_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_0_bn1_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "46",
+      "name": "layer2_0_downsample_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "45"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_0_downsample_1_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_0_downsample_1_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "39",
+      "name": "layer2_0_relu",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "38"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_0_relu_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_0_relu_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "layer2_0_conv2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "39"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_0_conv2_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_0_conv2_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "name": "layer2_0_bn2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "40"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_0_bn2_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_0_bn2_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "name": "layer2_0_relu_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "41"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_0_relu_1_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_0_relu_1_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "name": "layer2_0_conv3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "42"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_0_conv3_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_0_conv3_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "name": "layer2_0_bn3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "43"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_0_bn3_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_0_bn3_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "47",
+      "name": "add_3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "44",
+        "46"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "add_3_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "add_3_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_function"
+        }
+      ]
+    },
+    {
+      "id": "48",
+      "name": "layer2_0_relu_2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "47"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_0_relu_2_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_0_relu_2_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "49",
+      "name": "layer2_1_conv1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "48"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_1_conv1_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_1_conv1_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "name": "layer2_1_bn1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "49"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_1_bn1_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_1_bn1_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "name": "layer2_1_relu",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "50"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_1_relu_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_1_relu_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "name": "layer2_1_conv2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "51"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_1_conv2_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_1_conv2_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "53",
+      "name": "layer2_1_bn2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "52"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_1_bn2_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_1_bn2_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "54",
+      "name": "layer2_1_relu_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "53"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_1_relu_1_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_1_relu_1_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "55",
+      "name": "layer2_1_conv3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "54"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_1_conv3_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_1_conv3_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "56",
+      "name": "layer2_1_bn3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "55"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_1_bn3_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_1_bn3_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "57",
+      "name": "add_4",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "56",
+        "48"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "add_4_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "add_4_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_function"
+        }
+      ]
+    },
+    {
+      "id": "58",
+      "name": "layer2_1_relu_2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "57"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_1_relu_2_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_1_relu_2_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "59",
+      "name": "layer2_2_conv1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "58"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_2_conv1_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_2_conv1_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "name": "layer2_2_bn1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "59"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_2_bn1_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_2_bn1_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "61",
+      "name": "layer2_2_relu",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "60"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_2_relu_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_2_relu_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "62",
+      "name": "layer2_2_conv2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "61"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_2_conv2_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_2_conv2_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "63",
+      "name": "layer2_2_bn2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "62"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_2_bn2_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_2_bn2_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "64",
+      "name": "layer2_2_relu_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "63"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_2_relu_1_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_2_relu_1_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "65",
+      "name": "layer2_2_conv3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "64"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_2_conv3_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_2_conv3_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "66",
+      "name": "layer2_2_bn3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "65"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_2_bn3_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_2_bn3_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "67",
+      "name": "add_5",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "66",
+        "58"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "add_5_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "add_5_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_function"
+        }
+      ]
+    },
+    {
+      "id": "68",
+      "name": "layer2_2_relu_2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "67"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_2_relu_2_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_2_relu_2_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "69",
+      "name": "layer2_3_conv1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "68"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_3_conv1_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_3_conv1_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "70",
+      "name": "layer2_3_bn1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "69"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_3_bn1_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_3_bn1_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "71",
+      "name": "layer2_3_relu",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "70"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_3_relu_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_3_relu_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "72",
+      "name": "layer2_3_conv2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "71"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_3_conv2_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_3_conv2_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "73",
+      "name": "layer2_3_bn2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "72"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_3_bn2_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_3_bn2_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "74",
+      "name": "layer2_3_relu_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "73"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_3_relu_1_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_3_relu_1_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "75",
+      "name": "layer2_3_conv3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "74"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_3_conv3_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_3_conv3_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "76",
+      "name": "layer2_3_bn3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "75"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_3_bn3_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_3_bn3_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "77",
+      "name": "add_6",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "76",
+        "68"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "add_6_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "add_6_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_function"
+        }
+      ]
+    },
+    {
+      "id": "78",
+      "name": "layer2_3_relu_2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "77"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer2_3_relu_2_in",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer2_3_relu_2_out",
+              "51380224"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "12845056"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "51380224"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "79",
+      "name": "layer3_0_conv1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "78"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_0_conv1_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_0_conv1_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "87",
+      "name": "layer3_0_downsample_0",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "78"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_0_downsample_0_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_0_downsample_0_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "80",
+      "name": "layer3_0_bn1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "79"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_0_bn1_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_0_bn1_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "88",
+      "name": "layer3_0_downsample_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "87"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_0_downsample_1_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_0_downsample_1_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "81",
+      "name": "layer3_0_relu",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "80"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_0_relu_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_0_relu_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "82",
+      "name": "layer3_0_conv2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "81"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_0_conv2_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_0_conv2_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "83",
+      "name": "layer3_0_bn2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "82"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_0_bn2_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_0_bn2_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "84",
+      "name": "layer3_0_relu_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "83"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_0_relu_1_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_0_relu_1_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "85",
+      "name": "layer3_0_conv3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "84"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_0_conv3_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_0_conv3_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "86",
+      "name": "layer3_0_bn3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "85"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_0_bn3_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_0_bn3_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "89",
+      "name": "add_7",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "86",
+        "88"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "add_7_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "add_7_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_function"
+        }
+      ]
+    },
+    {
+      "id": "90",
+      "name": "layer3_0_relu_2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "89"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_0_relu_2_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_0_relu_2_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "91",
+      "name": "layer3_1_conv1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "90"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_1_conv1_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_1_conv1_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "92",
+      "name": "layer3_1_bn1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "91"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_1_bn1_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_1_bn1_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "93",
+      "name": "layer3_1_relu",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "92"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_1_relu_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_1_relu_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "94",
+      "name": "layer3_1_conv2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "93"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_1_conv2_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_1_conv2_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "95",
+      "name": "layer3_1_bn2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "94"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_1_bn2_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_1_bn2_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "96",
+      "name": "layer3_1_relu_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "95"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_1_relu_1_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_1_relu_1_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "97",
+      "name": "layer3_1_conv3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "96"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_1_conv3_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_1_conv3_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "98",
+      "name": "layer3_1_bn3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "97"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_1_bn3_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_1_bn3_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "99",
+      "name": "add_8",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "98",
+        "90"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "add_8_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "add_8_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_function"
+        }
+      ]
+    },
+    {
+      "id": "100",
+      "name": "layer3_1_relu_2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "99"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_1_relu_2_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_1_relu_2_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "101",
+      "name": "layer3_2_conv1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "100"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_2_conv1_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_2_conv1_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "102",
+      "name": "layer3_2_bn1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "101"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_2_bn1_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_2_bn1_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "103",
+      "name": "layer3_2_relu",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "102"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_2_relu_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_2_relu_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "104",
+      "name": "layer3_2_conv2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "103"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_2_conv2_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_2_conv2_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "105",
+      "name": "layer3_2_bn2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "104"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_2_bn2_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_2_bn2_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "106",
+      "name": "layer3_2_relu_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "105"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_2_relu_1_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_2_relu_1_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "107",
+      "name": "layer3_2_conv3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "106"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_2_conv3_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_2_conv3_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "108",
+      "name": "layer3_2_bn3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "107"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_2_bn3_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_2_bn3_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "109",
+      "name": "add_9",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "108",
+        "100"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "add_9_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "add_9_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_function"
+        }
+      ]
+    },
+    {
+      "id": "110",
+      "name": "layer3_2_relu_2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "109"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_2_relu_2_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_2_relu_2_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "111",
+      "name": "layer3_3_conv1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "110"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_3_conv1_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_3_conv1_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "112",
+      "name": "layer3_3_bn1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "111"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_3_bn1_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_3_bn1_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "113",
+      "name": "layer3_3_relu",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "112"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_3_relu_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_3_relu_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "114",
+      "name": "layer3_3_conv2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "113"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_3_conv2_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_3_conv2_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "115",
+      "name": "layer3_3_bn2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "114"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_3_bn2_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_3_bn2_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "116",
+      "name": "layer3_3_relu_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "115"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_3_relu_1_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_3_relu_1_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "117",
+      "name": "layer3_3_conv3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "116"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_3_conv3_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_3_conv3_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "118",
+      "name": "layer3_3_bn3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "117"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_3_bn3_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_3_bn3_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "119",
+      "name": "add_10",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "118",
+        "110"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "add_10_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "add_10_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_function"
+        }
+      ]
+    },
+    {
+      "id": "120",
+      "name": "layer3_3_relu_2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "119"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_3_relu_2_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_3_relu_2_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "121",
+      "name": "layer3_4_conv1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "120"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_4_conv1_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_4_conv1_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "122",
+      "name": "layer3_4_bn1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "121"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_4_bn1_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_4_bn1_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "123",
+      "name": "layer3_4_relu",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "122"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_4_relu_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_4_relu_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "124",
+      "name": "layer3_4_conv2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "123"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_4_conv2_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_4_conv2_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "125",
+      "name": "layer3_4_bn2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "124"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_4_bn2_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_4_bn2_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "126",
+      "name": "layer3_4_relu_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "125"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_4_relu_1_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_4_relu_1_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "127",
+      "name": "layer3_4_conv3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "126"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_4_conv3_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_4_conv3_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "128",
+      "name": "layer3_4_bn3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "127"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_4_bn3_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_4_bn3_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "129",
+      "name": "add_11",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "128",
+        "120"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "add_11_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "add_11_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_function"
+        }
+      ]
+    },
+    {
+      "id": "130",
+      "name": "layer3_4_relu_2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "129"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_4_relu_2_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_4_relu_2_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "131",
+      "name": "layer3_5_conv1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "130"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_5_conv1_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_5_conv1_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "132",
+      "name": "layer3_5_bn1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "131"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_5_bn1_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_5_bn1_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "133",
+      "name": "layer3_5_relu",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "132"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_5_relu_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_5_relu_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "134",
+      "name": "layer3_5_conv2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "133"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_5_conv2_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_5_conv2_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "135",
+      "name": "layer3_5_bn2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "134"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_5_bn2_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_5_bn2_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "136",
+      "name": "layer3_5_relu_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "135"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_5_relu_1_in",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_5_relu_1_out",
+              "6422528"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "1605632"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "6422528"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "137",
+      "name": "layer3_5_conv3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "136"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_5_conv3_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_5_conv3_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "138",
+      "name": "layer3_5_bn3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "137"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_5_bn3_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_5_bn3_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "139",
+      "name": "add_12",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "138",
+        "130"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "add_12_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "add_12_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_function"
+        }
+      ]
+    },
+    {
+      "id": "140",
+      "name": "layer3_5_relu_2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "139"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer3_5_relu_2_in",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer3_5_relu_2_out",
+              "25690112"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "6422528"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "25690112"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "141",
+      "name": "layer4_0_conv1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "140"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_0_conv1_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_0_conv1_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "149",
+      "name": "layer4_0_downsample_0",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "140"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_0_downsample_0_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_0_downsample_0_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "142",
+      "name": "layer4_0_bn1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "141"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_0_bn1_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_0_bn1_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "150",
+      "name": "layer4_0_downsample_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "149"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_0_downsample_1_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_0_downsample_1_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "143",
+      "name": "layer4_0_relu",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "142"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_0_relu_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_0_relu_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "144",
+      "name": "layer4_0_conv2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "143"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_0_conv2_in",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_0_conv2_out",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "802816"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "3211264"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "145",
+      "name": "layer4_0_bn2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "144"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_0_bn2_in",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_0_bn2_out",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "802816"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "3211264"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "146",
+      "name": "layer4_0_relu_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "145"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_0_relu_1_in",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_0_relu_1_out",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "802816"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "3211264"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "147",
+      "name": "layer4_0_conv3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "146"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_0_conv3_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_0_conv3_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "148",
+      "name": "layer4_0_bn3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "147"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_0_bn3_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_0_bn3_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "151",
+      "name": "add_13",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "148",
+        "150"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "add_13_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "add_13_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_function"
+        }
+      ]
+    },
+    {
+      "id": "152",
+      "name": "layer4_0_relu_2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "151"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_0_relu_2_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_0_relu_2_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "153",
+      "name": "layer4_1_conv1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "152"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_1_conv1_in",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_1_conv1_out",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "802816"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "3211264"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "154",
+      "name": "layer4_1_bn1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "153"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_1_bn1_in",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_1_bn1_out",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "802816"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "3211264"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "155",
+      "name": "layer4_1_relu",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "154"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_1_relu_in",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_1_relu_out",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "802816"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "3211264"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "156",
+      "name": "layer4_1_conv2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "155"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_1_conv2_in",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_1_conv2_out",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "802816"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "3211264"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "157",
+      "name": "layer4_1_bn2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "156"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_1_bn2_in",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_1_bn2_out",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "802816"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "3211264"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "158",
+      "name": "layer4_1_relu_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "157"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_1_relu_1_in",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_1_relu_1_out",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "802816"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "3211264"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "159",
+      "name": "layer4_1_conv3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "158"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_1_conv3_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_1_conv3_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "160",
+      "name": "layer4_1_bn3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "159"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_1_bn3_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_1_bn3_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "161",
+      "name": "add_14",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "160",
+        "152"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "add_14_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "add_14_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_function"
+        }
+      ]
+    },
+    {
+      "id": "162",
+      "name": "layer4_1_relu_2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "161"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_1_relu_2_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_1_relu_2_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "163",
+      "name": "layer4_2_conv1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "162"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_2_conv1_in",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_2_conv1_out",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "802816"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "3211264"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "164",
+      "name": "layer4_2_bn1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "163"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_2_bn1_in",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_2_bn1_out",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "802816"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "3211264"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "165",
+      "name": "layer4_2_relu",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "164"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_2_relu_in",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_2_relu_out",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "802816"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "3211264"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "166",
+      "name": "layer4_2_conv2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "165"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_2_conv2_in",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_2_conv2_out",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "802816"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "3211264"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "167",
+      "name": "layer4_2_bn2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "166"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_2_bn2_in",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_2_bn2_out",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "802816"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "3211264"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "168",
+      "name": "layer4_2_relu_1",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "167"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_2_relu_1_in",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_2_relu_1_out",
+              "3211264"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "802816"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "3211264"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "169",
+      "name": "layer4_2_conv3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "168"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_2_conv3_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_2_conv3_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "170",
+      "name": "layer4_2_bn3",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "169"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_2_bn3_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_2_bn3_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "171",
+      "name": "add_15",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "170",
+        "162"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "add_15_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "add_15_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_function"
+        }
+      ]
+    },
+    {
+      "id": "172",
+      "name": "layer4_2_relu_2",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "171"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "layer4_2_relu_2_in",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "layer4_2_relu_2_out",
+              "12845056"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "3211264"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "12845056"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "173",
+      "name": "avgpool",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "172"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "avgpool_in",
+              "262144"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "avgpool_out",
+              "262144"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "65536"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "262144"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "174",
+      "name": "flatten",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "173"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "flatten_in",
+              "262144"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "flatten_out",
+              "262144"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "65536"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "262144"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_function"
+        }
+      ]
+    },
+    {
+      "id": "175",
+      "name": "fc",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "174"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "fc_in",
+              "128000"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "fc_out",
+              "128000"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "32000"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "128000"
+        },
+        {
+          "name": "op_type",
+          "string_val": "call_module"
+        }
+      ]
+    },
+    {
+      "id": "176",
+      "name": "output",
+      "type": "COMP_NODE",
+      "data_deps": [
+        "175"
+      ],
+      "attr": [
+        {
+          "name": "inputs",
+          "string_list": {
+            "values": [
+              "output_in",
+              "128000"
+            ]
+          }
+        },
+        {
+          "name": "outputs",
+          "string_list": {
+            "values": [
+              "output_out",
+              "128000"
+            ]
+          }
+        },
+        {
+          "name": "num_ops",
+          "int64_val": "32000"
+        },
+        {
+          "name": "tensor_size",
+          "uint64_val": "128000"
+        },
+        {
+          "name": "op_type",
+          "string_val": "output"
+        }
+      ]
+    }
+  ]
+}
