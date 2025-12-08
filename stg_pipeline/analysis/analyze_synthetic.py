@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Analyze synthetic ResNet50 ET trace decoded JSON.
+Analyze a decoded synthetic ET trace (e.g., ResNet50_dp1).
 
 Usage:
-    python analyze_resnet50_synthetic.py --decoded-json workload.0.decoded.json
+    python analyze_synthetic.py --decoded-json workload.0.decoded.json
 """
 
 import argparse
@@ -43,7 +43,7 @@ def classify_macro_type(n: Dict[str, Any]) -> str:
 def classify_op_category(n: Dict[str, Any]) -> str:
     """
     High-level op category for ResNet50.
-    We only use name + op_type heuristics,不用太精细，只是给 macro breakdown 用。
+    Use name + op_type heuristics for macro breakdown.
     """
     name = n.get("name", "")
     op_type = get_attr(n, "op_type", "")

@@ -1,20 +1,38 @@
+#!/usr/bin/env python3
+"""
+Helper script: convert Chakra-style STG JSON to binary .et file (v0.0.4).
+
+This script intentionally reuses the original Chakra backend implementation
+under the symbolic_tensor_graph package, so we do not duplicate backend logic
+inside stg_pipeline.
+
+Usage (example):
+
+    python3 -m stg_pipeline.chakra_backend.stg_to_et \
+        --input-stg stg_pipeline/examples/resnet50_dp1/resnet50_stg.json \
+        --output-et stg_pipeline/chakra_backend/examples/resnet50_dp1/workload.%d.et \
+        --dp 1 --tp 1 --pp 1 --micro-batch 1 --global-batch 1
+"""
+
 import argparse
 import json
 import os
 
-from .chakra_00_4_backend import Chakra004Backend
-from .et_def.et_def_pb2 import (
+from symbolic_tensor_graph.symbolic_tensor_graph.chakra.backends.chakra_00_4_backend import (  # type: ignore
+    Chakra004Backend,
+)
+from symbolic_tensor_graph.symbolic_tensor_graph.chakra.backends.chakra_00_4_backend.et_def.et_def_pb2 import (  # type: ignore
     Node as ChakraNode,
     AttributeProto as ChakraAttr,
     NodeType,
 )
-from .protolib import encodeMessage
+from symbolic_tensor_graph.symbolic_tensor_graph.chakra.backends.chakra_00_4_backend.protolib import (  # type: ignore
+    encodeMessage,
+)
 
 
 def json_node_to_proto(jnode: dict) -> ChakraNode:
-    """Convert one JSON node (like in llama32_3b_dp2.0.decoded.json / resnet50_stg.json)
-    into a Chakra Node protobuf.
-    """
+    """Convert one JSON node (from STG JSON) into a Chakra Node protobuf."""
     node = ChakraNode()
 
     # id / name / type
@@ -25,8 +43,8 @@ def json_node_to_proto(jnode: dict) -> ChakraNode:
     type_str = jnode["type"]
     try:
         node.type = getattr(NodeType, type_str)
-    except AttributeError:
-        raise ValueError(f"Unknown NodeType '{type_str}' in JSON")
+    except AttributeError as exc:
+        raise ValueError(f"Unknown NodeType '{type_str}' in JSON") from exc
 
     # data_deps / ctrl_deps
     for d in jnode.get("data_deps", []):
@@ -46,7 +64,7 @@ def json_node_to_proto(jnode: dict) -> ChakraNode:
         elif "uint64_val" in a:
             attr.uint64_val = int(a["uint64_val"])
         elif "string_list" in a:
-            # a["string_list"] = {"values": [...]}  (matches decoded llama JSON)
+            # a["string_list"] = {"values": [...]}
             attr.string_list.values.extend(a["string_list"]["values"])
         else:
             raise ValueError(f"Unknown attr value type in {a}")
@@ -56,8 +74,8 @@ def json_node_to_proto(jnode: dict) -> ChakraNode:
     return node
 
 
-def stg_json_to_et(input_stg: str, output_et_pattern: str):
-    # 目前我们只支持 dp = 1，所以直接生成 workload.0.et
+def stg_json_to_et(input_stg: str, output_et_pattern: str) -> None:
+    """Read STG JSON and write a single .et file using Chakra's protobuf schema."""
     out_dir = os.path.dirname(output_et_pattern)
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
@@ -70,11 +88,11 @@ def stg_json_to_et(input_stg: str, output_et_pattern: str):
     nodes_json = stg.get("nodes", [])
 
     with open(out_file, "wb") as f:
-        # 先写 global metadata（用 Chakra004Backend 自带的）
+        # First write global metadata using Chakra backend helper
         meta = Chakra004Backend.get_global_metadata_node()
         encodeMessage(f, meta)
 
-        # 再写每一个节点
+        # Then write each node
         for jnode in nodes_json:
             n = json_node_to_proto(jnode)
             encodeMessage(f, n)
@@ -83,7 +101,7 @@ def stg_json_to_et(input_stg: str, output_et_pattern: str):
     print(f"Wrote ET binary file  : {out_file}")
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(
         description="Convert Chakra-style STG JSON to binary .et file (v0.0.4)."
     )
@@ -95,9 +113,9 @@ def main():
     parser.add_argument(
         "--output-et",
         required=True,
-        help='Output ET pattern, e.g. "generated/resnet50_dp1/workload.%d.et"',
+        help='Output ET pattern, e.g. "stg_pipeline/chakra_backend/examples/resnet50_dp1/workload.%d.et"',
     )
-    # 下面这些参数暂时只解析、不使用，主要是为了接口跟之前 main.py 类似
+    # Parsed for interface compatibility with original scripts; currently unused.
     parser.add_argument("--dp", type=int, default=1)
     parser.add_argument("--tp", type=int, default=1)
     parser.add_argument("--pp", type=int, default=1)
@@ -106,7 +124,6 @@ def main():
 
     args = parser.parse_args()
 
-    # 目前我们只实现 dp=1 的情况
     if args.dp != 1:
         raise NotImplementedError("This helper script currently only supports dp=1.")
 
