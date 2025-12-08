@@ -560,31 +560,25 @@ build/astra_analytical/build/bin/AstraSim_Analytical_Congestion_Aware \
 
 
 
-## Benchmark Reference — MLPerf Power
-To guide evaluation, we align with the [**MLPerf Power**](https://ieeexplore.ieee.org/abstract/document/10946778) methodology.
-
-<!-- \[
-\text{Samples/Joule} =
-\frac{\text{Throughput (Samples/s)}}{\text{Average Power (W)}}
-= \frac{N}{t \times P_{\text{avg}}}
-\] -->
-<!-- <p align="center">
-  <img src="https://latex.codecogs.com/svg.image?\Large \dpi{120} \text{Samples/Joule}=\frac{\text{Throughput (Samples/s)}}{\text{Average Power (W)}}=\frac{N}{t \times P_{\text{avg}}}" />
-</p> -->
 
 
+
+
+## References
+- **PCCL: Power-Aware Collective Communication** ([IEEE Paper](https://ieeexplore.ieee.org/document/10818209))
+- **MLPerf Training**: Industry-standard benchmarks ([MLPerf](https://mlcommons.org/benchmarks/training/))
+- **MLPerf Power**: Energy efficiency metrics ([IEEE Paper](https://ieeexplore.ieee.org/abstract/document/10946778))
+- **HTA (Meta)**: Holistic trace analysis framework ([GitHub](https://github.com/facebookresearch/HolisticTraceAnalysis))
+- **ASTRA-Sim**: Distributed training simulator ([GitHub](https://github.com/astra-sim/astra-sim))
+- **Symbolic Tensor Graph (STG)** ([GitHub](https://github.com/astra-sim/symbolic_tensor_graph))
+- **Unsloth**: Optimized LLM training ([GitHub](https://github.com/unslothai/unsloth))
 
 ## Licenses
 
-- **ASTRA-Sim** — Released under the **BSD 3-Clause License**.  
-- **Symbolic Tensor Graph (STG)** — Released under the **MIT License**.
+- **ASTRA-Sim** — [BSD 3-Clause License](https://github.com/astra-sim/astra-sim/blob/master/LICENSE)
+- **Symbolic Tensor Graph (STG)** — [MIT License](https://github.com/astra-sim/symbolic_tensor_graph/blob/main/LICENSE)  
+- **HolisticTraceAnalysis (HTA)** — [MIT License](https://github.com/facebookresearch/HolisticTraceAnalysis/blob/main/LICENSE)
+- **Chakra** — [MIT License](https://github.com/mlcommons/chakra/blob/main/LICENSE)
+- **Param** — [MIT License](https://github.com/facebookresearch/param/blob/main/LICENSE)
 
-Both projects are fully open-source and publicly available on GitHub.  
-This artifact leverages their official repositories without modifying any core functionality, ensuring reproducibility and alignment with upstream implementations.
-
-## References
-- [PCCL: Power-Aware Collective Communication](https://ieeexplore.ieee.org/document/10818209)  
-- [Unsloth](https://github.com/unslothai/unsloth)  
-- [ASTRA-Sim](https://github.com/astra-sim)  
-- [Symbolic Tensor Graph](https://github.com/astra-sim/symbolic_tensor_graph)
-- [MLPerf](https://ieeexplore.ieee.org/abstract/document/10946778)
+All external tools except ASTRA-Sim(modified) are integrated as Git submodules and used without core modifications, ensuring reproducibility and alignment with upstream implementations.
