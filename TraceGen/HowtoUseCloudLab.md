@@ -153,17 +153,18 @@ git pull
 ```
 
 Install necessary packages
-```bash
-conda install jupyter matplotlib numpy pandas scikit-learn tqdm -y
-```
 
+**Option 1: Using requirements.txt (Recommended)**
 ```bash
 pip install --upgrade pip
-pip install transformers datasets accelerate bitsandbytes monai nibabel pynvml seaborn peft unsloth
+pip install -r requirements.txt
 ```
 
+**Option 2: Manual installation**
 ```bash
-peft unsloth
+conda install jupyter matplotlib numpy pandas scikit-learn tqdm -y
+pip install --upgrade pip
+pip install transformers datasets accelerate bitsandbytes monai nibabel pynvml seaborn peft unsloth
 ```
 
 Run

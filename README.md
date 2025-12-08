@@ -23,11 +23,16 @@ This artifact provides a comprehensive end-to-end pipeline for profiling, analyz
    - PyTorch FX to Symbolic Tensor Graph (STG) conversion
    - ASTRA-Sim 2.0 analytical backend for distributed training simulation
 
+<p align="center">
+  <img src="static/infra.png  " alt="Infrastructure" width="300">
+</p>
+
 **Requirements:** Google Colab (inference), CloudLab multi-GPU nodes (training), Docker (simulation).
 
 ## Introduction
 ### Project Goal
 Large Language Model (LLM) training at scale requires hundreds to thousands of GPUs, where **collective communication** (e.g., AllReduce, AllGather) dominates both training **performance** and **energy cost**. Our project aims to **reduce communication energy overhead** through **power-aware communication** strategies, focusing on **DVFS (Dynamic Voltage and Frequency Scaling)** during communication phases — without sacrificing performance.
+
 
 ### Our Contribution
 We provide a **complete, reproducible workflow** from real hardware profiling to simulation:
@@ -72,8 +77,8 @@ All models and datasets are downloaded automatically from HuggingFace Hub:
 |-------|------|--------| -------|
 | [ASTRA-Sim Setup](#32-astra-sim-analytical-simulation-and-integration) | Analytical backend |All| ✅ Done  |
 | [Real Trace Collection Benchmark](#1-real-training-framework) | Inference on 6 models(Colab) + Training on 10 models(CloudLab) |Yuxuan Lin| ✅ Done |
-| Real Chakra ET Generation | PyTorch ET & Kineto Trace to Chakra ET Generation Workflow | Yuxuan Lin | ✅ Done |
-| [Holistic Trace Analysis](#2-holistic-trace-analysis-hta) | HTA from Meta for 10 models' analysis & visualization | Yuxuan Lin | ✅ Done |
+| [Real Chakra ET Generation](#22-pytorch-et--kineto-trace-to-chakra-et-generation) | PyTorch ET & Kineto Trace to Chakra ET Generation Workflow | Yuxuan Lin | ✅ Done |
+| [Holistic Trace Analysis](#21-holistic-trace-analysis-hta) | HTA from Meta for 10 models' analysis & visualization | Yuxuan Lin | ✅ Done |
 | Fx Trace Collection | PyTorch FX Generation Benchmark | Jiayu Zhou | ✅ Done |
 | [STG Chakra ET Generation](#3-simulation-framework)| For ASTRA-Sim input | Shufeng Chen, Boxiong Li | ✅ Done |
 | ET Analysis | Real and Simulated ET Comparison | Shufeng Chen, Boxiong Li| ✅ Done |
@@ -198,6 +203,9 @@ The framework is organized into modular components:
 **How to Start:**
 ```bash
 # Followed all setup instructions in HowtoUseCloudLab.md
+# Install dependencies
+pip install -r TraceGen/requirements.txt
+
 # Then run multi-GPU training with profiling
 CUDA_VISIBLE_DEVICES=0,1 torchrun --nproc_per_node=2 TraceGen/r7525TrainTraceGen.py
 ```
@@ -314,7 +322,7 @@ python batch_hta_analysis.py
 Individual model results are stored in `static/HTA/<model>/`:
 
 <p align="center">
-  <img src="static/HTA/LLaMA-3.1-8B/kernel_breakdown_2.png" alt="LLaMA-3.1-8B Kernel Breakdown" width="600">
+  <img src="static/HTA/LLaMA-3.1-8B/kernel_breakdown_2.png" alt="LLaMA-3.1-8B Kernel Breakdown" width="700">
 </p>
 
 *Figure: Kernel breakdown for LLaMA-3.1-8B.*

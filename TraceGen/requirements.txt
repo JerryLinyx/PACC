@@ -1,0 +1,31 @@
+# Requirements for TraceGen Training Framework (CloudLab)
+# Based on HowtoUseCloudLab.md setup instructions
+
+# Core ML/DL frameworks
+torch>=2.0.0
+torchvision
+torchaudio
+
+# Transformers and model training
+transformers
+datasets
+accelerate
+bitsandbytes
+peft
+unsloth
+
+# Data analysis and visualization
+jupyter
+matplotlib
+numpy
+pandas
+scikit-learn
+seaborn
+tqdm
+
+# Medical imaging (for specific benchmarks)
+monai
+nibabel
+
+# GPU monitoring
+pynvml
