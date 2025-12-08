@@ -6,11 +6,12 @@
 - **Boxiong Li** · bl3155@columbia.edu  
 
 ## Abstract
-This artifact supports our work on improving the energy efficiency of distributed LLM training through power-aware communication. It consists of two primary components:
-- A Real-World Trace Collection Framework: A Google Colab notebook that uses Unsloth and the PyTorch Profiler to generate detailed execution and power traces from fine-tuning a Llama 3 model on a single GPU.
-- A Simulation Framework: A set of scripts and configurations for using Symbolic Tensor Graph (STG) to generate synthetic yet realistic MLPerf-like workload traces and running them with the ASTRA-Sim 2.0 analytical backend to simulate distributed training.
+This artifact supports our work on improving the energy efficiency of distributed LLM training through power-aware communication. It consists of three primary components:
+- **TraceGen**: A comprehensive trace collection framework supporting **10 benchmark models** (including LLMs, CV, and ASR). It uses Unsloth and PyTorch Profiler to generate detailed execution and power traces.
+- **Holistic Trace Analysis (HTA)**: An automated framework for analyzing execution traces, providing temporal and kernel-level breakdowns to identify bottlenecks.
+- **Simulation Framework**: A complete pipeline for generating synthetic traces (from PyTorch FX to Symbolic Tensor Graph) and simulating distributed training using the ASTRA-Sim 2.0 analytical backend.
 
-The artifacts allow for the reproduction of our foundational workflows: (1) capturing operator-level traces from real hardware and (2) simulating a distributed setup using generated traces. Minimal requirements include a Google account for the Colab portion and Docker for the simulation part.
+The artifacts allow for the reproduction of our foundational workflows: (1) capturing operator-level traces from real hardware and (2) simulating a distributed setup using generated traces. Minimal requirements include a Google account for the Colab portion, access to CloudLab GPU or alternatives,and Docker for the simulation part.
 
 ## Introduction
 ### Project Goal
@@ -38,18 +39,26 @@ Both the dataset used for fine-tuning and the Llama 3.2 3B base model are downlo
 
 ### Roadmap
 
+
 | Stage | Task | Contribution|Status |
 |-------|------|--------| -------|
-| [ASTRA-Sim setup](#22-astra-sim-analytical-simulation-and-integration) | Analytical backend |All| ✅ Done  |
-| [Real trace collection](#1-real-training-framework) | PyTorch Profiler + Unsloth (See [Results Sample](#results-sample)) |Yuxuan Lin, Jiayu Zhou | ✅ Done |
-| [Chakra ET generation](#2-simulation-framework)| For ASTRA-Sim input | Shufeng Chen, Boxiong Li | ✅ Done |
+| [ASTRA-Sim Setup](#32-astra-sim-analytical-simulation-and-integration) | Analytical backend |All| ✅ Done  |
+| [Real Trace Collection Benchmark](#1-real-training-framework) | Inference on 6 models(Colab) + Training on 10 models(CloudLab) |Yuxuan Lin| ✅ Done |
+| Real Chakra ET Generation | PyTorch ET & Kineto Trace to Chakra ET Generation Workflow | Yuxuan Lin | ✅ Done |
+| [Holistic Trace Analysis](#2-holistic-trace-analysis-hta) | HTA from Meta for 10 models' analysis & visualization | Yuxuan Lin | ✅ Done |
+| Fx Trace Collection | PyTorch FX Generation Benchmark | Jiayu Zhou | ✅ Done |
+| [STG Chakra ET Generation](#3-simulation-framework)| For ASTRA-Sim input | Shufeng Chen, Boxiong Li | ✅ Done |
+| ET Analysis | Real and Simulated ET Comparison | Shufeng Chen, Boxiong Li| ✅ Done |
+| FX to STG| FX to STG pipeline |Shufeng Chen| ✅ Done  |
 | Power modeling | DVFS-aware communication |All| 🟡 In progress  |
-| ASTRA-Sim Integration | Power-aware backend |All| 🟡 In progress  |
-| Evaluation | EDP + Samples/J | TBD|🔜 Planned |
 
 ## 1. Real Training Framework
 
-We use [**Unsloth**](https://github.com/unslothai/unsloth) as the real training backend for efficient LLM profiling and trace collection.
+We provide two workflows for real-world trace collection: **Inference** (via Colab) and **Training** (via CloudLab).
+
+### 1.1 Inference Framework (Colab)
+
+We use [**Unsloth**](https://github.com/unslothai/unsloth) as the backend for efficient LLM profiling and trace collection on **single-GPU** setups (e.g., Google Colab).
 
 #### Goals
 - Collect **PyTorch Profiler Execution Traces** during actual fine-tuning runs.  
@@ -58,9 +67,9 @@ We use [**Unsloth**](https://github.com/unslothai/unsloth) as the real training 
 - Provide a reproducible **trace-driven workflow** for downstream simulation and optimization.
 
 #### Environment Setup
-- **Host:** [Google Colab](https://colab.research.google.com/) (Free tier)  
-- **GPU:** Tesla T4 (15 GB)  
-- **Framework:** [PyTorch](https://pytorch.org/) + [Unsloth](https://github.com/unslothai/unsloth)  
+- **Host:** [Google Colab](https://colab.research.google.com/) (Free tier)
+- **GPU:** Tesla T4 (15 GB)
+- **Framework:** [PyTorch](https://pytorch.org/) + [Unsloth](https://github.com/unslothai/unsloth)
 - **Installation:** No Conda required; all dependencies installed via notebook.  
 - **Setup time:** ≤ 5 minutes (from notebook open to first run)  
 - **Profiling duration:** ≤ 1 minute per run  
@@ -79,10 +88,10 @@ We use [**Unsloth**](https://github.com/unslothai/unsloth) as the real training 
 - Easy to reproduce in Colab environments.
 
 #### Run Instruction
-Please open and run our [Colab Notebook](TraceGen/colab/RealTraceGenerator%20of%20Llama3.2_3B-Conversational.ipynb) on a **free Tesla T4 Colab instance**:
+Please open and run our [Colab Notebook](TraceGen/colab/RealTraceGenerator_of_Llama3.2_3B_Conversational.ipynb) on a **free Tesla T4 Colab instance**:
 
-1. Navigate to **Runtime → Run all**.  
-2. All dependencies will be installed automatically.  
+1. Navigate to **Runtime → Run all**.
+2. All dependencies will be installed automatically.
 3. Generated traces will include both **PyTorch profiler** and **NVML power** logs.
 
 <div class="align-center">
@@ -115,7 +124,224 @@ power_log.csv
 
 `The figure shows the GPU power consumption curve aligned with the profiler timeline.`
 
-## 2. Simulation Framework
+For more benchmarks on inference traces, please check [TraceGeneratorBenchmark](TraceGen/colab/TraceGeneratorBenchmark.ipynb) also on Colab. Same requirements apply.
+
+However, if you want to generate traces on a **multi-GPU** setup, please use the **Training Framework** (see Section 1.2).
+
+### 1.2 Training Framework (CloudLab)
+
+For comprehensive **multi-GPU training** traces and **PyTorch FX** graph generation across all 10 benchmark models, we use our [`TraceGen`](TraceGen) framework on CloudLab multi-GPU nodes.
+
+#### Goals
+- Collect **distributed training traces** from multi-GPU setups (2× V100S 32GB).
+- Generate **PyTorch Execution Traces (ET)** and **Kineto device traces** for all 10 models.
+- Extract **PyTorch FX** computational graphs for downstream STG pipeline.
+- Provide reproducible workflows for **HTA analysis** and **power profiling**.
+
+#### Environment Setup
+- **Host:** [CloudLab](https://www.cloudlab.us/) (R7525 @ Clemson or C4130 @ Wisconsin)
+- **Code:** [`TraceGen`](TraceGen) (models registry + utilities)
+- **GPUs:** 2× NVIDIA Tesla V100S 32GB (R7525) or 4× V100 16GB (C4130)
+- **Framework:** PyTorch 2.x + FSDP + QLoRA + Unsloth
+- **Setup guide:** See [HowtoUseCloudLab.md](TraceGen/HowtoUseCloudLab.md) for detailed instructions
+- **Setup time:** ≈ 30 minutes (driver install + conda env + dependencies)
+- **Training duration:** 5-20 minutes per model (varies by model size)
+
+#### TraceGen Code Structure
+The framework is organized into modular components:
+- **`models/`**: Contains 10 model loaders (ResNet50, BERT-Large-QA, RNN-T, RetinaNet, LLaMA-3.1-8B, Mistral-7B, Gemma-2-9B, Qwen2.5-7B, DeepSeek-R1-Distill-Qwen-7B, Llama-3.2-3B)
+- **`utils/`**: Profiling (`profiler.py`), power logging (`power_logger.py`), distributed utilities (`dist_utils.py`), GPU memory tracking (`gpu_mem.py`)
+- **`registry.py`**: Centralized model registration with metadata (name, loader function, training steps)
+
+#### Run Instructions
+**How to Start:**
+```bash
+# Followed all setup instructions in HowtoUseCloudLab.md
+# Then run multi-GPU training with profiling
+CUDA_VISIBLE_DEVICES=0,1 torchrun --nproc_per_node=2 TraceGen/r7525TrainTraceGen.py
+```
+
+**Available Models:**
+The framework supports 10 models. Edit `r7525TrainTraceGen.py` to select which models to trace.
+
+#### Output Structure
+Results are organized in [`mlperf_traces`](mlperf_traces):
+
+```
+mlperf_traces/
+├── Analysis/              # PyTorch ET + Kineto traces (for HTA)
+│   ├── LLaMA-3.1-8B/
+│   │   ├── device_0.json  # Kineto GPU trace (rank 0)
+│   │   └── device_1.json  # Kineto GPU trace (rank 1)
+│   ├── Mistral-7B-v0.3/
+│   ├── ResNet50/
+│   └── ...
+└── fx/                    # PyTorch FX graphs (for STG pipeline)
+    ├── ResNet50.json
+    └── RNN-T.json
+```
+
+**Key Outputs:**
+1. **Execution Traces** (`mlperf_traces/Analysis/<model>/`): Used for HTA temporal/kernel analysis
+2. **FX Graphs** ([`mlperf_traces/fx`](mlperf_traces/fx)): Input for **FX → STG** pipeline (Section 3)
+
+#### HTA Analysis Results
+We provide pre-generated HTA visualizations for all 10 models in [`static/HTA`](static/HTA). Example insights:
+
+**Temporal Breakdown (Compute vs. Communication):**
+
+<p align="center">
+  <img src="static/HTA/LLaMA-3.1-8B/temporal_breakdown.png" alt="LLaMA-3.1-8B Temporal Breakdown" width="700">
+</p>
+
+*Figure: Temporal breakdown for LLaMA-3.1-8B shows the distribution of idle, compute, and communication time across ranks.*
+
+**Kernel-Level Analysis:**
+
+<p align="center">
+  <img src="static/HTA/Qwen2.5-7B/kernel_breakdown_8.png" alt="Qwen2.5-7B Kernel Breakdown" width="700">
+</p>
+
+*Figure:  Communication kernel distribution on each rank of Qwen2.5-7B.*
+
+For detailed HTA methodology and cross-model analysis, see [Section 2](#2-holistic-trace-analysis-hta).
+
+### Supported Benchmark Models
+
+We support **10 distinct workloads** covering various domains:
+
+1.  **BERT-Large-QA** (Transformer / NLP)
+2.  **DeepSeek-R1-Distill-Qwen-7B** (LLM)
+3.  **Gemma-2-9B** (LLM)
+4.  **LLaMA-3.1-8B** (LLM)
+5.  **Llama-3.2-3B-Instruct** (LLM)
+6.  **Mistral-7B-v0.3** (LLM)
+7.  **Qwen2.5-7B** (LLM)
+8.  **ResNet50** (CV / CNN)
+9.  **RetinaNet** (CV / Object Detection)
+10. **RNN-T** (ASR / RNN)
+
+## 2. Submodules
+
+This section covers external tools and workflows integrated as **Git submodules** under [`external/`](external). These tools enable advanced trace analysis and format conversion.
+
+### Prerequisites: Environment Setup
+
+Before using these tools, set up the three required environments following [HowtoUseExternal.md](HowtoUseExternal.md):
+
+1. **Chakra** (MLCommons): Unified execution trace format + merging tools
+
+2. **Param** (Meta): Execution-trace replay + Chakra conversion
+
+3. **HTA** (Meta): Holistic Trace Analysis for timeline visualization
+
+---
+
+### 2.1 Holistic Trace Analysis (HTA)
+
+We use [**HolisticTraceAnalysis (HTA)**](https://github.com/facebookresearch/HolisticTraceAnalysis) from Meta to analyze PyTorch execution traces from all 10 benchmark models.
+
+#### Features
+- **Temporal Breakdown**: Analyzes time spent in compute, communication, and idle states across ranks.
+- **Kernel Breakdown**: Identifies top GPU kernels by duration and occurrence.
+- **Batch Processing**: Automatically processes all 10 supported models.
+
+#### Usage
+
+HTAnalysis.ipynb is the most friendly way to analyze traces. Remember to activate the `hta` environment. See [HTAnalysis.ipynb](/HTAnalysis.ipynb) for more details.
+
+
+Also, if you want explore more, activate the `hta` environment and run the batch analysis script:
+```bash
+conda activate hta
+python batch_hta_analysis.py
+
+# Or use the helper script
+./run_batch_hta.sh
+```
+
+#### Input & Output
+- **Input**: PyTorch traces from [`mlperf_traces/Analysis/<model>/`](mlperf_traces/Analysis) (e.g., `device_0.json`, `device_1.json`)
+- **Output**: Results saved in [`static/HTA/`](static/HTA), organized by model name:
+  - `temporal_breakdown.png` & `csv`
+  - `kernel_breakdown.png` & `csv`
+  - `analysis_summary.txt`
+
+#### Example Results
+
+**Per-Model Analysis:**
+Individual model results are stored in `static/HTA/<model>/`:
+
+<p align="center">
+  <img src="static/HTA/LLaMA-3.1-8B/kernel_breakdown_2.png" alt="LLaMA-3.1-8B Kernel Breakdown" width="600">
+</p>
+
+*Figure: Kernel breakdown for LLaMA-3.1-8B.*
+
+**Cross-Model Academic Analysis:**
+We also provide comprehensive cross-model analysis in [`static/HTA/academic_analysis/`](static/HTA/academic_analysis):
+
+<p align="center">
+  <img src="static/HTA/academic_analysis/Fig7_Macro_Workload.png" alt="Cross-Model Macro Workload" width="700">
+</p>
+
+*Figure: Comparative macro workload across all 10 models.*
+
+<p align="center">
+  <img src="static/HTA/academic_analysis/Fig8_Comm_Efficiency_Scatter.png" alt="Communication Efficiency Scatter" width="700">
+</p>
+
+*Figure: Communication efficiency scatter plot across models.*
+
+For more visualizations, see [`static/HTA/academic_analysis/`](static/HTA/academic_analysis).
+
+---
+
+### 2.2 PyTorch ET & Kineto Trace to Chakra ET Generation
+
+This workflow converts raw PyTorch execution traces into the standardized **Chakra ET** format for ASTRA-Sim compatibility.
+
+<p align="center">
+  <img src="static/real2ET.png" alt="PyTorch ET & Kineto Trace to Chakra ET Generation" width="300">
+</p>
+
+#### Workflow Overview
+1. **Input**: PyTorch traces from training (host + device JSON files)
+2. **Merge**: Use `chakra_trace_link` to combine host and device traces
+3. **Convert**: Use `chakra_converter` to generate Chakra ET format
+
+#### Step-by-Step Instructions
+Please follow the instructions in [Chakra Execution Trace Collection](https://github.com/mlcommons/chakra/wiki/Chakra-Execution-Trace-Collection-%E2%80%90-A-Comprehensive-Guide-on-Merging-PyTorch-and-Kineto-Traces).
+
+**1. Activate Chakra Environment**
+```bash
+conda activate chakra
+```
+
+**2. Link Host and Device Traces**
+For each rank, merge the host (`host_<rank>.json`) and device (`device_<rank>.json`) traces:
+
+```bash
+cd mlperf_traces/Analysis/LLaMA-3.1-8B/
+chakra_trace_link --rank 0 \
+  --chakra-host-trace host_0.json \
+  --chakra-device-trace device_0.json \
+  --output-file chakra_host_device_trace_0.json
+```
+
+**3. Convert to Chakra ET**
+```bash
+chakra_converter PyTorch \
+  --input chakra_host_device_trace_0.json \
+  --output chakra_trace_0.et
+```
+
+Repeat for all ranks as needed.
+
+#### Output
+- **Chakra ET files**: Ready for ASTRA-Sim simulation (see Section 3)
+
+## 3. Simulation Framework
 We simulate communication and power behavior with:
 - [**ASTRA-Sim**](https://github.com/astra-sim): communication and system-level simulator  
 - [**Symbolic Tensor Graph**](https://github.com/astra-sim/symbolic_tensor_graph): lightweight ET trace format for scalable simulations
@@ -131,12 +357,13 @@ We simulate communication and power behavior with:
     - Trace-driven energy/performance estimation
 
 [ASTRA-Sim Docs](https://astra-sim.github.io/)
-### 2.1 Chakra ET Generation and ASTRA-Sim Integration (Shufeng Chen)
+### 3.1 Chakra ET Generation and ASTRA-Sim Integration (Shufeng Chen)
 
 This component focuses on integrating **Symbolic Tensor Graph (STG)** with **ASTRA-Sim** to generate workload traces for simulation.
 
 #### Goals
 - Generate **Chakra Execution Trace (ET)** and **communicator** files for LLM workloads (e.g., LLaMA3, BERT).
+- **End-to-End Pipeline (FX → STG)**: Convert PyTorch FX traces (from `mlperf_traces/fx`) into Symbolic Tensor Graphs (STG) for simulation.
 - Run ASTRA-Sim analytical simulations using the generated traces.
 - Establish a reproducible workflow for trace-driven performance and energy analysis.
 
@@ -196,7 +423,27 @@ python3 main.py \
 
 > Note: `--micro_batch` is not set (defaults to `--batch`). MoE parameters are not used in this configuration.
 
-### 2.2 ASTRA-Sim Analytical Simulation and Integration
+#### FX to STG Pipeline (Advanced)
+For models not covered by the standard generator, we provide a pipeline to convert **PyTorch FX** traces to **STG**:
+
+**1. Collect FX Traces**
+Use `TraceGen/collect_fx_traces.py` to generate `*_fx_ir.json` from PyTorch models.
+```bash
+python TraceGen/collect_fx_traces.py
+```
+
+**2. Run the Pipeline**
+We provide example scripts (e.g., `stg_pipeline/run_resnet50_dp1.sh`) that automate the conversion:
+1.  **FX to Graph**: `fx_ir_to_graph.py`
+2.  **Graph to STG**: `graph_to_stg.py`
+3.  **STG to ET**: `stg_to_et`
+
+Example usage:
+```bash
+bash stg_pipeline/run_resnet50_dp1.sh
+```
+
+### 3.2 ASTRA-Sim Analytical Simulation and Integration
 
 We run **ASTRA-Sim** with STG-generated traces to evaluate distributed training behavior.
 
