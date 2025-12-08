@@ -6,36 +6,64 @@
 - **Boxiong Li** · bl3155@columbia.edu  
 
 ## Abstract
-This artifact supports our work on improving the energy efficiency of distributed LLM training through power-aware communication. It consists of three primary components:
-- **TraceGen**: A comprehensive trace collection framework supporting **10 benchmark models** (including LLMs, CV, and ASR). It uses Unsloth and PyTorch Profiler to generate detailed execution and power traces.
-- **Holistic Trace Analysis (HTA)**: An automated framework for analyzing execution traces, providing temporal and kernel-level breakdowns to identify bottlenecks.
-- **Simulation Framework**: A complete pipeline for generating synthetic traces (from PyTorch FX to Symbolic Tensor Graph) and simulating distributed training using the ASTRA-Sim 2.0 analytical backend.
+This artifact provides a comprehensive end-to-end pipeline for profiling, analyzing, and simulating distributed deep learning workloads with a focus on power-aware communication optimization. We support **10 diverse benchmark models** spanning LLMs (LLaMA, Mistral, Gemma, Qwen, DeepSeek), computer vision (ResNet50, RetinaNet), NLP (BERT-Large), and speech recognition (RNN-T).
 
-The artifacts allow for the reproduction of our foundational workflows: (1) capturing operator-level traces from real hardware and (2) simulating a distributed setup using generated traces. Minimal requirements include a Google account for the Colab portion, access to CloudLab GPU or alternatives,and Docker for the simulation part.
+**Key Components:**
+1. **TraceGen**: Multi-platform trace collection framework
+   - **Inference traces** via Google Colab (single-GPU, 6 models)
+   - **Training traces** via CloudLab (multi-GPU FSDP, all 10 models)
+   - **PyTorch FX** graph extraction for simulation
+
+2. **Trace Analysis & Conversion Pipeline** (Git Submodules)
+   - **HTA (Meta)**: Automated temporal/kernel analysis with cross-model comparisons
+   - **Chakra (MLCommons)**: PyTorch ET → Chakra ET conversion for standardized traces
+   - **Param (Meta)**: Execution trace replay and validation
+
+3. **Simulation Framework**: End-to-end FX → STG → ASTRA-Sim pipeline
+   - PyTorch FX to Symbolic Tensor Graph (STG) conversion
+   - ASTRA-Sim 2.0 analytical backend for distributed training simulation
+
+**Requirements:** Google Colab (inference), CloudLab multi-GPU nodes (training), Docker (simulation).
 
 ## Introduction
 ### Project Goal
-Large Language Model (LLM) training at scale requires hundreds to thousands of GPUs.  
-**Collective communication** (e.g., AllReduce) dominates both training **performance** and **energy cost**. Our project aims to **reduce communication energy overhead** through **power-aware communication**, focusing on **DVFS (Dynamic Voltage and Frequency Scaling)** during the communication phase — without sacrificing performance.
+Large Language Model (LLM) training at scale requires hundreds to thousands of GPUs, where **collective communication** (e.g., AllReduce, AllGather) dominates both training **performance** and **energy cost**. Our project aims to **reduce communication energy overhead** through **power-aware communication** strategies, focusing on **DVFS (Dynamic Voltage and Frequency Scaling)** during communication phases — without sacrificing performance.
+
+### Our Contribution
+We provide a **complete, reproducible workflow** from real hardware profiling to simulation:
+
+1. **Comprehensive Benchmark Suite**: 10 models covering diverse domains and scales (3B-9B parameters for LLMs)
+2. **Multi-Platform Trace Collection**: Both inference (Colab) and distributed training (CloudLab FSDP)
+3. **Automated Analysis Tools**: HTA-based profiling with academic-grade cross-model comparisons
+4. **Standardized Trace Formats**: PyTorch ET → Chakra ET conversion pipeline
+5. **Simulation Infrastructure**: FX → STG → ASTRA-Sim for scalable what-if analysis
+
+This infrastructure enables researchers to profile real workloads, analyze communication patterns, and explore power optimization strategies via simulation.
 
 ### Description
 #### How to access
-The artifact is hosted in a GitHub repository. You will need to clone the repository to access the scripts and documentation.
+The artifact is hosted in a GitHub repository with Git submodules for external dependencies:
 ```bash
 git clone https://github.com/EECS6894/power-aware-communication.git
 cd power-aware-communication
+git submodule update --init --recursive
 ```
-#### Hardware dependencies
 
-- Real-World Trace Collection Framework: Requires access to an NVIDIA Tesla T4 GPU (15 GB), available via the Google Colab free tier. It should also work on other GPUs with similar or greater memory capacity.
-- Simulation Framework: Requires no specialized hardware. It will run on Docker. The ASTRA-Sim analytical backend does not rely on GPUs.
+#### Hardware dependencies
+- **Inference Traces**: NVIDIA Tesla T4 GPU (15 GB) via Google Colab free tier
+- **Training Traces**: CloudLab multi-GPU nodes (R7525: 2× V100S 32GB or C4130: 4× V100 16GB)
+- **Simulation**: No specialized hardware required (Docker-based, CPU-only)
 
 #### Software dependencies
-- Real-World Trace Collection Framework: All dependencies (PyTorch, Unsloth, etc.) are installed automatically within the Google Colab notebook. No local setup is needed.
-- Simulation Framework: Requires a working Docker installation. All other dependencies (C++ compiler, Python, ASTRA-Sim, STG) are containerized in the provided Dockerfile and will be built into the image.
+- **TraceGen (Inference)**: All dependencies auto-installed in Colab notebooks
+- **TraceGen (Training)**: PyTorch 2.x, FSDP, LoRA, Unsloth (see [HowtoUseCloudLab.md](TraceGen/HowtoUseCloudLab.md))
+- **Analysis Tools**: Three conda environments (Chakra, Param, HTA) via Git submodules (see [HowtoUseExternal.md](HowtoUseExternal.md))
+- **Simulation**: Docker with all dependencies containerized (C++ compiler, Python, ASTRA-Sim, STG)
 
 #### Datasets and Models
-Both the dataset used for fine-tuning and the Llama 3.2 3B base model are downloaded automatically from the HuggingFace Hub when the Colab notebook is executed. No manual downloads are required. No external datasets or models are needed for the simulation workflow.
+All models and datasets are downloaded automatically from HuggingFace Hub:
+- **Inference (Colab)**: 6 models including Llama-3.2-3B
+- **Training (CloudLab)**: All 10 benchmark models (LLaMA-3.1-8B, Mistral-7B, Gemma-2-9B, Qwen2.5-7B, DeepSeek-R1-Distill-Qwen-7B, BERT-Large-QA, ResNet50, RetinaNet, RNN-T, Llama-3.2-3B)
 
 ### Roadmap
 
@@ -142,10 +170,23 @@ For comprehensive **multi-GPU training** traces and **PyTorch FX** graph generat
 - **Host:** [CloudLab](https://www.cloudlab.us/) (R7525 @ Clemson or C4130 @ Wisconsin)
 - **Code:** [`TraceGen`](TraceGen) (models registry + utilities)
 - **GPUs:** 2× NVIDIA Tesla V100S 32GB (R7525) or 4× V100 16GB (C4130)
-- **Framework:** PyTorch 2.x + FSDP + QLoRA + Unsloth
+- **Framework:** PyTorch 2.x + FSDP + LoRA + Unsloth
 - **Setup guide:** See [HowtoUseCloudLab.md](TraceGen/HowtoUseCloudLab.md) for detailed instructions
 - **Setup time:** ≈ 30 minutes (driver install + conda env + dependencies)
 - **Training duration:** 5-20 minutes per model (varies by model size)
+
+#### Technical Design: Hardware-Aware Parallelism
+Our technical choices are carefully matched to CloudLab's GPU constraints:
+
+**Why FSDP (Fully Sharded Data Parallel)?**
+- **Memory Efficiency**: FSDP shards model parameters, gradients, and optimizer states across GPUs, enabling 7B-9B LLM training on 2× V100S 32GB
+- **Communication Optimization**: FSDP overlaps computation with AllGather/ReduceScatter collectives, critical for our power-aware communication research
+- **Scalability**: Works seamlessly with 2-GPU (R7525) or 4-GPU (C4130) setups without code changes
+
+**Why LoRA (Low-Rank Adaptation)?**
+- **Parameter Efficiency**: Only trains small low-rank adapter matrices (rank=16), drastically reducing trainable parameters (~0.1% of original model)
+- **Communication Reduction**: Smaller gradient updates mean less data transferred during AllReduce/ReduceScatter operations
+- **Memory Footprint**: Combined with FP16 mixed precision, fits 7B-9B models on V100 32GB while maintaining training quality
 
 #### TraceGen Code Structure
 The framework is organized into modular components:
@@ -196,7 +237,7 @@ We provide pre-generated HTA visualizations for all 10 models in [`static/HTA`](
 
 *Figure: Temporal breakdown for LLaMA-3.1-8B shows the distribution of idle, compute, and communication time across ranks.*
 
-**Kernel-Level Analysis:**
+**Communication Behavior Analysis:**
 
 <p align="center">
   <img src="static/HTA/Qwen2.5-7B/kernel_breakdown_8.png" alt="Qwen2.5-7B Kernel Breakdown" width="700">
