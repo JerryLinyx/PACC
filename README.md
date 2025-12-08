@@ -581,4 +581,5 @@ build/astra_analytical/build/bin/AstraSim_Analytical_Congestion_Aware \
 - **Chakra** — [MIT License](https://github.com/mlcommons/chakra/blob/main/LICENSE)
 - **Param** — [MIT License](https://github.com/facebookresearch/param/blob/main/LICENSE)
 
+
 All external tools except ASTRA-Sim(modified) are integrated as Git submodules and used without core modifications, ensuring reproducibility and alignment with upstream implementations.
