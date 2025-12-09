@@ -390,173 +390,114 @@ Repeat for all ranks as needed.
 #### Output
 - **Chakra ET files**: Ready for ASTRA-Sim simulation (see Section 3)
 
-## 3. Simulation Framework
-We simulate communication and power behavior with:
-- [**ASTRA-Sim**](https://github.com/astra-sim): communication and system-level simulator  
-- [**Symbolic Tensor Graph**](https://github.com/astra-sim/symbolic_tensor_graph): lightweight ET trace format for scalable simulations
+## 3. Simulation Framework (Final Artifact Update)
 
-- **Why Simulation**
-    - Real hardware measurements are expensive and slow at scale.
-    - Simulation allows rapid design-space exploration and power modeling.
+This section documents the finalized **FX → Graph → STG → Chakra ET** pipeline that 
+we developed for the course final artifact.  
+Unlike earlier versions of our code (which relied on STG’s built-in LLaMA generator),  
+the final version supports **arbitrary PyTorch FX graphs**, and we demonstrate it using **ResNet50**.
 
-- **Features we leverage**
-    - Analytical backend support  
-    - Multi-dimensional topology modeling  
-    - Scheduling and overlap policy tuning  
-    - Trace-driven energy/performance estimation
+All scripts are located under:  
+`stg_pipeline/`
 
-[ASTRA-Sim Docs](https://astra-sim.github.io/)
-### 3.1 Chakra ET Generation and ASTRA-Sim Integration (Shufeng Chen)
+### 3.1 Installation (Required Dependencies)
 
-This component focuses on integrating **Symbolic Tensor Graph (STG)** with **ASTRA-Sim** to generate workload traces for simulation.
+Before running the pipeline, install the required Python dependencies:
 
-#### Goals
-- Generate **Chakra Execution Trace (ET)** and **communicator** files for LLM workloads (e.g., LLaMA3, BERT).
-- **End-to-End Pipeline (FX → STG)**: Convert PyTorch FX traces (from `mlperf_traces/fx`) into Symbolic Tensor Graphs (STG) for simulation.
-- Run ASTRA-Sim analytical simulations using the generated traces.
-- Establish a reproducible workflow for trace-driven performance and energy analysis.
-
-#### Environment Setup
-- **Host:** Windows 11  
-- **Environment:** Ubuntu (via Docker)  
-- **Tools:** [ASTRA-Sim](https://github.com/astra-sim/astra-sim) · [Symbolic Tensor Graph](https://github.com/astra-sim/symbolic_tensor_graph)  
-- **Installation:** Follow both tools’ official setup guides (no Conda required).
-- **Setup time:** ≤ 30 minutes (from environment setup to first successful run)  
-- **Run time per simulation:** ~2–3 minutes  
-- **Resource usage:** RAM ≈ 0.97 GB, Disk ≈ 5.3 GB used in author's run (within Docker container; ensure ≥ 6 GB free space)
-
-#### Installation
-To set up the environment and install the required dependencies, follow these steps:
 ```bash
-# Clone the repository from symbolic_tensor_graph
-git clone git@github.com:astra-sim/symbolic_tensor_graph.git
-
-# Navigate to the project directory
-cd symbolic_tensor_graph
-
-# Install dependencies via conda
-conda create -n <env_name>
-conda activate <env_name>
-conda install numpy sympy python-graphviz protobuf pandas -c conda-forge
+pip install numpy pandas sympy graphviz protobuf
+python3 -m pip install --user protobuf
 ```
 
-#### Generating ET Files
-```bash
-python3 main.py \
-  --output_dir generated/llama3_7b_simple \
-  --output_name workload.%d.et \
-  --dp 1 --tp 1 --pp 1 --sp 1 \
-  --model_type llama \
-  --dmodel 4096 --head 32 --kvhead 8 --dff 11008 \
-  --seq 2048 --batch 4 --num_stacks 32 \
-  --mixed_precision True \
-  --chakra_schema_version v0.0.4
-```
-**Parameters Used**
+### 3.2 How to Run the Pipeline
 
-| Parameter | Value | Description |
-|------------|-------|-------------|
-| `--output_dir` | `generated/llama3_7b_simple` | Directory to store output traces. |
-| `--output_name` | `workload.%d.et` | Output filename pattern (`%d` = shard index). |
-| `--dp` / `--tp` / `--pp` / `--sp` | `1` | Data, tensor, pipeline, and sequence parallel degrees (all set to 1 for baseline). |
-| `--model_type` | `llama` | Model family for graph generation. |
-| `--dmodel` | `4096` | Hidden size per transformer layer. |
-| `--head` | `32` | Number of attention heads. |
-| `--kvhead` | `8` | Number of key-value heads (for GQA structure). |
-| `--dff` | `11008` | Feed-forward hidden dimension. |
-| `--seq` | `2048` | Sequence length. |
-| `--batch` | `4` | Global batch size. |
-| `--num_stacks` | `32` | Transformer depth (number of layers). |
-| `--mixed_precision` | `True` | Enables FP16 precision for faster generation and lower memory. |
-| `--chakra_schema_version` | `v0.0.4` | Schema version for Astra-Sim compatibility. |
+The entire ResNet50 trace-generation pipeline is executable using **one command** from the repository root:
 
-> Note: `--micro_batch` is not set (defaults to `--batch`). MoE parameters are not used in this configuration.
-
-#### FX to STG Pipeline (Advanced)
-For models not covered by the standard generator, we provide a pipeline to convert **PyTorch FX** traces to **STG**:
-
-**1. Collect FX Traces**
-Use `TraceGen/collect_fx_traces.py` to generate `*_fx_ir.json` from PyTorch models.
-```bash
-python TraceGen/collect_fx_traces.py
-```
-
-**2. Run the Pipeline**
-We provide example scripts (e.g., `stg_pipeline/run_resnet50_dp1.sh`) that automate the conversion:
-1.  **FX to Graph**: `fx_ir_to_graph.py`
-2.  **Graph to STG**: `graph_to_stg.py`
-3.  **STG to ET**: `stg_to_et`
-
-Example usage:
 ```bash
 bash stg_pipeline/run_resnet50_dp1.sh
 ```
 
-### 3.2 ASTRA-Sim Analytical Simulation and Integration
+This script performs the complete workflow:
 
-We run **ASTRA-Sim** with STG-generated traces to evaluate distributed training behavior.
+1. **FX → Graph IR**
+   - Reads `Pytorch_FX/ResNet50_fx_ir.json`.
+   - Writes the normalized operator graph to  
+     `stg_pipeline/examples/resnet50_dp1/resnet50_graph.json`.
 
-- **Simulator:** [ASTRA-Sim](https://github.com/astra-sim/astra-sim)
-- **Backend:** Analytical (congestion-aware)
-- **Cluster preset:** `hgx_h100_2gpu`
-- **Input:** STG-generated **Chakra ET** + **communicator**
+2. **Graph IR → STG JSON**
+   - Converts the FX graph into a symbolic tensor graph.
+   - Outputs  
+     `stg_pipeline/examples/resnet50_dp1/resnet50_stg.json`.
 
+3. **STG JSON → Chakra ET**
+   - Calls the original STG Chakra backend to compile the STG JSON.
+   - Produces the ET binary file:  
+     `stg_pipeline/examples/resnet50_dp1/workload.0.et`.
 
-#### Setup ASTRA-Sim — Installation
+4. **ET → Decoded JSON**
+   - Decodes the ET binary into a readable JSON trace:  
+     `stg_pipeline/examples/resnet50_dp1/workload.0.decoded.json`.
 
-```bash
-# Clone Repository from Astra-sim
-git clone git@github.com:astra-sim/astra-sim.git  
-ASTRA_SIM=$(realpath ./astra-sim)  
-cd ${ASTRA_SIM}  
-git submodule update --init --recursive  
-```
-Use Docker
-```bash
-# Build Docker Image
-docker build -t astra-sim:latest -f Dockerfile .
-# Run Docker Container
-docker run -it --name astra-sim-latest  --shm-size=8g astra-sim:latest bash
-```
-#### Build ASTRA-sim
-```bash
-# Compile Program
+5. **Synthetic Trace Analysis**
+   - Runs a ResNet50 compute-breakdown on the decoded JSON and prints the distribution.
 
-# Analytical Network Backend
-./build/astra_analytical/build.sh
+All intermediate artifacts generated by the script are stored under:
 
-# Once built, the executable ${ASTRA_SIM_BIN} is located at:
-ASTRA_SIM_BIN=${ASTRA_SIM}/build/astra_analytical/build/bin/AstraSim_Analytical_Congestion_Aware
+```text
+stg_pipeline/examples/resnet50_dp1/
 ```
 
-#### Run ASTRA-sim
-Run simulations by passing the required aruguments:
+---
 
-```bash
-${ASTRA_SIM_BIN} \
-  --workload-configuration=${WORKLOAD_CONFIG} \
-  --system-configuration=${SYSTEM_CONFIG} \
-  --network-configuration=${NETWORK_CONFIG} \
-  --remote-memory-configuration=${REMOTE_MEMORY_CONFIG} \
-  --comm-group-configuration=${COMM_GROUP_CONFIG}
+### 3.3 Inspecting and Verifying Outputs
+
+After running the pipeline once, you should see the following files:
+
+```text
+stg_pipeline/examples/resnet50_dp1/
+├── resnet50_graph.json        # FX graph (normalized IR)
+├── resnet50_stg.json          # Symbolic Tensor Graph (STG JSON)
+├── workload.0.et              # Chakra ET binary trace
+├── workload.0.decoded.json    # Decoded ET trace (readable JSON)
 ```
 
-**Configs**
-- Workload: `symbolic_tensor_graph/generated/llama3_7b_dp2/workload`
-- System: `inputs/system/analytical/hgx_h100_2gpu.json`
-- Network: `inputs/network/hgx_h100_2gpu.yml`
-- Remote Memory: `examples/remote_memory/analytical/no_memory_expansion.json`
-- Communicator: `symbolic_tensor_graph/generated/llama3_7b_dp2/comm_group.json`
+To re-run the analysis step manually:
 
-**Run Command Example**
 ```bash
-build/astra_analytical/build/bin/AstraSim_Analytical_Congestion_Aware \
-  --workload-configuration=/app/tools/symbolic_tensor_graph/generated/llama3_7b_dp2/workload \
-  --comm-group-configuration=/app/tools/symbolic_tensor_graph/generated/llama3_7b_dp2/comm_group.json \
-  --system-configuration=inputs/system/analytical/hgx_h100_2gpu.json \
-  --network-configuration=inputs/network/hgx_h100_2gpu.yml \
-  --remote-memory-configuration=examples/remote_memory/analytical/no_memory_expansion.json
+python stg_pipeline/analysis/analyze_synthetic.py \
+    --decoded-json stg_pipeline/examples/resnet50_dp1/workload.0.decoded.json
 ```
+
+A correct run should report:
+
+- **177 total nodes** (all `COMP_NODE`)
+- Approximate compute breakdown for ResNet50:
+  - **Conv: 25.48%**
+  - **BatchNorm: 25.48%**
+  - **ReLU: 25.48%**
+  - **Residual: 18.63%**
+  - **Pooling + I/O: < 1%**
+  - **Other: ≈ 4%**
+
+---
+
+### 3.4 ASTRA-Sim Compatibility
+
+The generated ET file:
+
+```text
+workload.0.et
+```
+
+conforms to:
+
+```text
+chakra_schema_version = v0.0.4
+```
+
+and is directly loadable by **Astra-Sim’s analytical backend**.
+
+This completes the symbolic-trace generation portion of our final artifact and forms the foundation for subsequent **power-aware simulation** within our project.
 
 
 
