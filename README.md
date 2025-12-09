@@ -545,8 +545,6 @@ This completes the symbolic-trace generation portion of our final artifact and f
 - **ASTRA-Sim** — [BSD 3-Clause License](https://github.com/astra-sim/astra-sim/blob/master/LICENSE)
 - **Symbolic Tensor Graph (STG)** — [MIT License](https://github.com/astra-sim/symbolic_tensor_graph/blob/main/LICENSE)  
 - **HolisticTraceAnalysis (HTA)** — [MIT License](https://github.com/facebookresearch/HolisticTraceAnalysis/blob/main/LICENSE)
-- **Chakra** — [MIT License](https://github.com/mlcommons/chakra/blob/main/LICENSE)
-- **Param** — [MIT License](https://github.com/facebookresearch/param/blob/main/LICENSE)
 
 
 All external tools except ASTRA-Sim(modified) are integrated as Git submodules and used without core modifications, ensuring reproducibility and alignment with upstream implementations.
