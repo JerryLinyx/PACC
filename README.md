@@ -481,6 +481,9 @@ A correct run should report:
 
 ---
 
+![ResNet50 synthetic trace compute breakdown](static/resnet50_compute_breakdown.png)
+
+
 ### 3.4 ASTRA-Sim Compatibility
 
 The generated ET file:
