@@ -75,14 +75,14 @@ All models and datasets are downloaded automatically from HuggingFace Hub:
 
 | Stage | Task | Contribution|Status |
 |-------|------|--------| -------|
-| [ASTRA-Sim Setup](#32-astra-sim-analytical-simulation-and-integration) | Analytical backend |All| ✅ Done  |
+| [ASTRA-Sim Setup](#34-astra-sim-compatibility) | Analytical backend |All| ✅ Done  |
 | [Real Trace Collection Benchmark](#1-real-training-framework) | Inference on 6 models(Colab) + Training on 10 models(CloudLab) |Yuxuan Lin| ✅ Done |
 | [Real Chakra ET Generation](#22-pytorch-et--kineto-trace-to-chakra-et-generation) | PyTorch ET & Kineto Trace to Chakra ET Generation Workflow | Yuxuan Lin | ✅ Done |
 | [Holistic Trace Analysis](#21-holistic-trace-analysis-hta) | HTA from Meta for 10 models' analysis & visualization | Yuxuan Lin | ✅ Done |
-| Fx Trace Collection | PyTorch FX Generation Benchmark | Jiayu Zhou | ✅ Done |
-| [STG Chakra ET Generation](#3-simulation-framework)| For ASTRA-Sim input | Shufeng Chen, Boxiong Li | ✅ Done |
-| ET Analysis | Real and Simulated ET Comparison | Shufeng Chen, Boxiong Li| ✅ Done |
-| FX to STG| FX to STG pipeline |Shufeng Chen| ✅ Done  |
+| [Fx Trace Collection](#output-structure) | PyTorch FX Generation Benchmark | Jiayu Zhou | ✅ Done |
+| [STG Chakra ET Generation](#32-how-to-run-the-pipeline)| For ASTRA-Sim input | Shufeng Chen, Boxiong Li | ✅ Done |
+| [ET Analysis](#33-inspecting-and-verifying-outputs) | Real and Simulated ET Comparison | Shufeng Chen, Boxiong Li| ✅ Done |
+| [FX to STG](#32-how-to-run-the-pipeline)| FX to STG pipeline |Shufeng Chen| ✅ Done  |
 | Power modeling | DVFS-aware communication |All| 🟡 In progress  |
 
 ## 1. Real Training Framework
@@ -253,7 +253,7 @@ We provide pre-generated HTA visualizations for all 10 models in [`static/HTA`](
 
 *Figure:  Communication kernel distribution on each rank of Qwen2.5-7B.*
 
-For detailed HTA methodology and cross-model analysis, see [Section 2](#2-holistic-trace-analysis-hta).
+For detailed HTA methodology and cross-model analysis, see [Section 2.1](#21-holistic-trace-analysis-hta).
 
 ### Supported Benchmark Models
 
