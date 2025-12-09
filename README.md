@@ -409,6 +409,29 @@ pip install numpy pandas sympy graphviz protobuf
 python3 -m pip install --user protobuf
 ```
 
+#### 3.1.1 Required Directory Layout (STG Backend Availability)
+
+In addition to the Python dependencies, the pipeline requires the following directory layout to ensure that the original STG Chakra backend can be imported correctly:
+
+```
+<repo_root>/
+├── stg_pipeline/
+└── symbolic_tensor_graph/
+```
+
+The two folders must be placed as siblings under the same parent directory.
+This ensures that the pipeline can successfully import:
+```
+symbolic_tensor_graph.chakra.backends.chakra_00_4_backend
+```
+
+during the STG → ET compilation stage.
+
+If your directory structure differs from the recommended layout, you may manually extend your Python path by running:
+```bash
+export PYTHONPATH=$PYTHONPATH:/path/to/symbolic_tensor_graph
+```
+
 ### 3.2 How to Run the Pipeline
 
 The entire ResNet50 trace-generation pipeline is executable using **one command** from the repository root:
